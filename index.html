@@ -567,6 +567,7 @@ html.playing .eq{display:flex}
 .reel.vid .bar i{width:var(--p,0%)!important;transition:none}
 /* form extras */
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.pnotice{margin:10px 0 0;font-size:13px;line-height:1.4;color:#6e6254}.pnotice a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;line-height:1.15}
 .consent input{flex:none;width:24px;min-height:24px;height:24px;margin:2px 0 0;padding:0;accent-color:#1C7293;box-shadow:none}
 .consent a{color:var(--mb)}
@@ -2054,9 +2055,9 @@ html.playing .phrt{animation:phup 3.2s ease-out infinite;animation-delay:var(--d
 <label class="field" for="f-type"><span>Subject:</span><select id="f-type" name="subject"><option>Book a call</option><option>Full day: photo + film</option><option>Portrait session</option><option>Brand &amp; product photos</option><option>Reels &amp; short videos</option><option>Creator collab</option><option>Something else</option></select></label>
 <label class="field" for="f-date"><span>Preferred date:</span><input id="f-date" name="date" type="date"></label>
 <label class="field top" for="f-msg"><span>Message:</span><textarea id="f-msg" name="message" required placeholder="Tell us the date, place and what you need…"></textarea></label>
-<label class="consent" for="f-ok"><input type="checkbox" id="f-ok" name="consent" value="yes" required><span>I agree to Connect Two Hearts using my details to respond to my enquiry, in line with the <a href="privacy.html">Privacy Policy</a>.</span></label>
 <p class="err" id="err" role="alert"></p>
 <div class="btns"><button class="btn go" type="submit" id="send"><span class="ico" data-ico="mail" data-s="2"></span><span id="sendt">Seal &amp; send</span></button><span class="rnote">↩ you'll hear from us within 48h</span></div>
+<p class="pnotice">We only use your details to reply to you. <a href="privacy.html">Privacy Policy</a></p>
 <div id="sent" hidden role="status"><b>Your letter is on its way!</b> Thank you! We'll write back within 48 hours ♥</div>
 <div id="ready" hidden>
 <p style="margin:0 0 8px">The form couldn't send from here, so your letter is ready to send from your own email instead.</p>
@@ -2080,7 +2081,7 @@ html.playing .phrt{animation:phup 3.2s ease-out infinite;animation-delay:var(--d
 <h2 class="endh" data-tw>Let's make something worth remembering.</h2>
 <p class="ends">Got a shoot in mind? Let's talk.</p>
 <div class="btns endb"><a class="btn go" href="#write">Write to us</a><button class="btn" id="reroll" type="button">Roll again ⚄</button></div>
-<p class="legal">© <span id="yr">2026</span> Connect Two Hearts · <a href="privacy.html">Privacy policy</a> · <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a></p>
+<p class="legal">© <span id="yr">2026</span> Connect Two Hearts · <a href="privacy.html">Privacy policy</a></p>
 </footer>
 
 <div id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo">
@@ -2538,7 +2539,7 @@ $('#ready').hidden=false;$('#env').classList.add('open');$('#ready').scrollIntoV
 form.addEventListener('submit',async e=>{e.preventDefault();const v=id=>$('#'+id).value.trim(),err=$('#err');$('#sent').hidden=true;$('#ready').hidden=true;
 if(!v('f-name')||!v('f-msg')){err.textContent='Add your name and a few words about the idea.';return}
 if(!/^\S+@\S+\.\S+$/.test(v('f-email'))){err.textContent='That email looks a little off.';return}
-if(!$('#f-ok').checked){err.textContent='Please tick the box so I can keep your details to reply.';return}
+
 err.textContent='';if(form.querySelector('[name=bot-field]').value)return;
 const fd=new FormData(form),btn=$('#send');btn.disabled=true;$('#sendt').textContent='Sending…';let ok=false;
 try{if(S.formService==='formspree'&&S.formspreeEndpoint){const r=await fetch(S.formspreeEndpoint,{method:'POST',body:fd,headers:{Accept:'application/json'}});ok=r.ok}

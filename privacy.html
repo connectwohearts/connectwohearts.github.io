@@ -19,77 +19,117 @@
 @font-face{font-family:'DotGothic16';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/dotgothic16-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Caveat';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/caveat-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Caveat';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/caveat-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-:root{color-scheme:light;--mb:#1C7293;--ink:#1d1830}
+:root{color-scheme:light;--ink:#2a2219;--blue:#16324a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color:var(--ink);font:16px/1.6 DotGothic16,ui-monospace,monospace;background:linear-gradient(#23408a 0 14%,#5b59a8 14% 28%,#d9668e 28% 44%,#ff9a6a 44% 58%,#ffd583 58% 66%,#2f86b5 66% 78%,#f5c88a 78%) fixed}
-a{color:var(--mb)}
-a:hover{background:var(--mb);color:#fff}
+html{background:#8f8ac4}
+body{margin:0;color:var(--ink);font:16px/1.65 DotGothic16,ui-monospace,monospace}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#8f8ac4 url(monet-wide.webp) center 70%/cover no-repeat}
+@media(min-width:1600px),(min-resolution:1.5dppx) and (min-width:900px){body::before{background-image:url(monet-xl.webp)}}
+@media(orientation:portrait){body::before{background-image:url(monet-tall.webp);background-position:center bottom}}
+a{color:#1f5f86;text-underline-offset:3px}
+a:hover{color:#9b111e}
 .band{padding:clamp(20px,4vw,48px) max(4vw,12px)}
-.win{max-width:860px;margin:0 auto;background:#ece9d8;border:3px solid var(--mb);border-top:0;border-radius:10px 10px 4px 4px;padding:0 3px 3px;box-shadow:0 14px 30px -10px rgb(0 20 40/.55)}
-.tb{display:flex;align-items:center;gap:8px;min-height:34px;margin:0 -3px;padding:4px 5px 4px 10px;border-radius:9px 9px 0 0;background:linear-gradient(#6cc0de 0,#3496bb 7%,#1C7293 38%,#18698a 80%,#10526b 100%);color:#fff;font:600 19px "Pixelify Sans",monospace;text-shadow:1px 1px 0 #0a3546}
+/* sketchbook window, same as the main site */
+.win{position:relative;isolation:isolate;max-width:860px;margin:0 auto;padding:0 8px 10px;border-radius:8px}
+.win::before{content:"";position:absolute;inset:0 -10px -10px 0;z-index:-1;border-radius:8px;background:linear-gradient(#fbf7ee,#fbf7ee) 0 0/calc(100% - 10px) calc(100% - 10px) no-repeat,repeating-linear-gradient(-45deg,rgb(42 34 25/.6) 0 1.3px,transparent 1.3px 6px) 10px 10px/calc(100% - 10px) calc(100% - 10px) no-repeat;filter:url(#wob)}
+.win::after{content:"";position:absolute;inset:0;z-index:5;border:2.5px solid #2a2219;border-radius:8px;pointer-events:none;filter:url(#wob)}
+.tb{position:relative;isolation:isolate;display:flex;align-items:center;gap:8px;min-height:40px;margin:6px 0 2px;padding:4px 6px 4px 12px;color:var(--blue);font:600 19px "Pixelify Sans",monospace}
+.tb::before{content:"";position:absolute;inset:3px 4px 2px;z-index:-1;border-radius:40% 8% 30% 10%/30% 60% 20% 50%;background:radial-gradient(45% 140% at 18% 45%,rgb(70 165 210/.85),transparent 72%),radial-gradient(55% 160% at 70% 55%,rgb(40 135 185/.7),transparent 70%),radial-gradient(30% 120% at 95% 40%,rgb(120 195 225/.8),transparent 70%),rgb(140 200 228/.55);filter:url(#wash)}
+.tb::after{content:"";position:absolute;left:0;right:0;bottom:-4px;border-bottom:2.5px solid #2a2219;filter:url(#wob)}
 .tb span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tb a{display:grid;place-items:center;width:26px;height:26px;border:1px solid #fff;border-radius:4px;background:linear-gradient(#f2a98f,#e0613c 45%,#c4421c);color:#fff;text-decoration:none;font:700 15px "Pixelify Sans",monospace}
-.menu{display:flex;gap:18px;padding:4px 8px 2px;font-size:15px}
-.paper{margin-top:3px;border:1px solid #7fa9bb;padding:clamp(22px,4vw,48px);padding-left:clamp(36px,6vw,72px);background:#fffdf6 linear-gradient(90deg,transparent calc(clamp(36px,6vw,72px) - 14px),#f0a3bf 0 calc(clamp(36px,6vw,72px) - 12px),transparent 0)}
-h1,h2{font-family:"Pixelify Sans",monospace;line-height:1.05;margin:0}
+.tb a{display:grid;place-items:center;width:26px;height:26px;border:2px solid #2a2219;border-radius:50%;background:rgb(232 120 100/.55);color:#2a2219;text-decoration:none;font:700 14px "Pixelify Sans",monospace;filter:url(#wob2)}
+.paper{position:relative;margin-top:10px;padding:clamp(22px,4vw,48px);padding-left:clamp(36px,6vw,72px);background:#fffdf6 linear-gradient(90deg,transparent calc(clamp(36px,6vw,72px) - 14px),#e9a3a3 0 calc(clamp(36px,6vw,72px) - 12px),transparent 0)}
+.paper::after{content:"";position:absolute;inset:0;border:2px solid #2a2219;border-radius:4px;pointer-events:none;filter:url(#wob)}
+h1,h2{font-family:"Pixelify Sans",monospace;line-height:1.1;margin:0}
 h1{font-size:clamp(32px,5vw,44px);margin-bottom:6px}
-h2{font-size:22px;margin:26px 0 6px;color:var(--mb)}
-p,li{margin:0 0 10px;max-width:64ch}
+h2{font-size:21px;margin:28px 0 6px;color:#9b111e}
+p,li{margin:0 0 10px;max-width:66ch}
 ul{padding-left:22px;margin:0 0 10px;list-style:square}
 .upd{color:#6e6254}
-.back{display:inline-flex;align-items:center;min-height:44px;margin-top:24px;padding:6px 18px;border:1px solid #0b3e52;border-radius:4px;background:linear-gradient(#5fb6d6,#2a8bb0 45%,#1C7293 55%,#155e78);color:#fff;font:600 17px "Pixelify Sans",monospace;text-decoration:none;transition:transform .2s,filter .2s}
-.back:hover{background:linear-gradient(#5fb6d6,#2a8bb0 45%,#1C7293 55%,#155e78);filter:brightness(1.15);transform:translateY(-2px)}
-:focus-visible{outline:2px dotted #000;outline-offset:2px}
+.short{margin:18px 0 22px;padding:16px 20px 8px;border:2px dashed rgb(155 17 30/.45);border-radius:10px;background:rgb(255 244 214/.6)}.short h2{margin:0 0 8px}.short li{margin-bottom:6px}.more{margin-top:6px;color:#6e6254}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-top:26px;padding:6px 18px;border:2px solid #2a2219;border-radius:7px;background:#9b111e;color:#fff6e6;font:600 17px "Pixelify Sans",monospace;text-decoration:none;box-shadow:3px 3px 0 #2a2219;transition:transform .2s}
+.back:hover{color:#fff6e6;transform:translateY(-2px)}
+:focus-visible{outline:2px dashed #9b111e;outline-offset:3px}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="wob2" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="wash" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012 .05" numOctaves="3" seed="8"/><feDisplacementMap in="SourceGraphic" scale="16" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".6"/></filter></svg>
 <main class="band">
 <div class="win">
-<div class="tb"><span>privacy_policy.txt - Notepad</span><a href="./" aria-label="Close and go back to the diary">×</a></div>
-<div class="menu" aria-hidden="true"><span>File</span><span>Edit</span><span>Format</span><span>Help</span></div>
+<div class="tb"><span>Privacy Policy</span><a href="./" aria-label="Close and go back to the website">×</a></div>
 <article class="paper">
-<h1>Privacy policy</h1>
-<p class="upd">Last updated: <span data-k="updated">3 December 2026</span></p>
-<p>This site is our portfolio. We only collect what you choose to send us, and we only use it to reply to you.</p>
+<h1>Privacy Policy</h1>
+<p class="upd">Last updated: 4 December 2026</p>
+<div class="short"><h2>In short</h2><ul><li>We only collect what you send us, and only use it to reply to you and look after your booking.</li><li>No ads, no tracking, no selling your details. Ever.</li><li>You can ask us to see, change or delete your details at any time.</li><li>Questions? Email us at <a href="mailto:connectwohearts@gmail.com">connectwohearts@gmail.com</a>.</li></ul></div>
+<p class="more">The details, for anyone who'd like them:</p>
 
 <h2>Who we are</h2>
-<p><span data-k="name">Connect Two Hearts</span>, photographers and videographers based in <span data-k="location">Sintra, Portugal</span>. We're responsible for your details. Contact us any time through <a data-k="email" href="./#write">the contact form on this site</a>.</p>
+<p>Connect Two Hearts is run by Angelo and Princess Tăut, photographers and filmmakers based in Sintra, Portugal. We are responsible for your personal information (the "data controller"). If you have any question about your privacy, email us at <a data-k="email" href="mailto:connectwohearts@gmail.com">connectwohearts@gmail.com</a>.</p>
 
 <h2>What we collect</h2>
-<p>When you use the contact form: your name, your email address, the subject, a rough date if you give one, and your message. Nothing else is collected automatically. There is no advertising, no analytics and no tracking cookies on this site.</p>
+<p>We only collect what you send us when you get in touch: your name, email address, the type of shoot, your preferred date if you give one, and your message. If you book with us, we'll also keep the details needed for your booking and invoice.</p>
+<p>We don't use analytics, advertising, tracking pixels or tracking cookies.</p>
 
-<h2>Why we use it</h2>
-<p>To reply to your message and, if you'd like to work together, to prepare a quote or booking. The legal basis is your consent (the tick box on the form) and the steps you ask us to take before an agreement.</p>
+<h2>How the contact form works</h2>
+<p>When you press "Seal &amp; send", the form opens your own email app with your message ready to send to us. Nothing is sent until you press send in your email app. Your email then arrives in our Gmail inbox, which is provided by Google.</p>
 
-<h2>Who else handles it</h2>
-<p>Your message passes through the service that hosts this site and delivers its form (<span data-k="processor">Netlify</span>), then arrives in our email inbox. We don't sell or share your details with anyone else.</p>
-
-<h2>Local weather</h2>
-<p>To show your local weather in our crossword, your browser asks <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, a free weather service, for the forecast in the city that matches your device's time zone. Like any website, it sees your IP address when your browser connects. We never see or store any of this, and no cookies are used.</p>
-<h2>How long we keep it</h2>
-<p>Enquiries are kept for up to 12 months after our last contact, then deleted. If you become a client, we keep invoices and booking records for as long as Portuguese tax law requires.</p>
-
-<h2>Things saved only in your own browser</h2>
-<p>To make the site nicer to use, your browser remembers a few things on your own device. They are never sent to us:</p>
+<h2>Why we use your information</h2>
 <ul>
-<li>an unsent draft of your message, cleared once it's sent</li>
-<li>the photo filter you picked, and whether the screen glow and sparkle trail are on</li>
-<li>whether you've already seen the welcome screen in this visit</li>
+<li>To reply to your message and answer your questions.</li>
+<li>To prepare a quote, plan your shoot and deliver your photos and films, if you decide to work with us.</li>
+<li>To send invoices and keep the records the law requires.</li>
 </ul>
-<p>You can clear them any time in your browser settings. The fonts and music are part of the site itself, so no outside services are contacted while you browse.</p>
+<p>We use your information because you asked us to reply or to prepare a booking, because of our contract with you once you book, and to meet our legal duties, such as keeping tax records.</p>
+
+<h2>Who else is involved</h2>
+<p>We never sell, rent or trade your information. A few trusted services help us run the site and reply to you:</p>
+<ul>
+<li><strong>GitHub</strong> hosts this website. Like every web host, it handles technical data such as your IP address to deliver the pages and keep the site secure.</li>
+<li><strong>Google (Gmail)</strong> stores the emails you send us.</li>
+<li><strong>Open-Meteo</strong>, a free weather service, provides the local weather shown in our crossword. Your browser asks it for the forecast in the city that matches your device's time zone. It sees your IP address when your browser connects, but we never see or store this.</li>
+</ul>
+<p>Some of these companies may process data outside the European Union. When they do, they use the safeguards required by EU law, such as the EU Standard Contractual Clauses or the EU–US Data Privacy Framework.</p>
+
+<h2>How we keep it safe</h2>
+<p>Your messages are kept in a password-protected email account that only the two of us can access. We only keep what we need, and we never share it with anyone who doesn't need it to help you.</p>
+
+<h2>How long we keep it</h2>
+<ul>
+<li><strong>Enquiries:</strong> up to 12 months after our last conversation, then deleted.</li>
+<li><strong>Bookings and invoices:</strong> for as long as Portuguese tax law requires.</li>
+</ul>
+
+<h2>Things saved only on your own device</h2>
+<p>To make the site easier to use, your browser remembers a few small things on your device. They are never sent to us, and they are not cookies:</p>
+<ul>
+<li>an unsent draft of your message, cleared once you send it</li>
+<li>the photo filter you picked, and whether the screen glow and sparkle trail are on</li>
+<li>whether you've seen the welcome screen or closed Mochi the cat during this visit</li>
+<li>today's weather, for 30 minutes, so the crossword doesn't ask for it again</li>
+</ul>
+<p>You can clear them any time in your browser settings. Our fonts and images are part of the site itself, so no other services are contacted while you browse.</p>
 
 <h2>Your rights</h2>
-<p>You can ask to see, correct or delete your details, ask us to stop using them, or ask for a copy. You can also withdraw your consent at any time. Just send us a message. If you're unhappy with how we've handled your details, you can complain to the Portuguese data protection authority, the CNPD (Comissão Nacional de Proteção de Dados), at <a href="https://www.cnpd.pt" rel="noopener">cnpd.pt</a>.</p>
+<p>Under the EU General Data Protection Regulation (GDPR), you can at any time:</p>
+<ul>
+<li>ask for a copy of the information we hold about you</li>
+<li>ask us to correct it or delete it</li>
+<li>ask us to limit or stop how we use it</li>
+<li>ask for your information in a format you can take elsewhere</li>
+<li>object to how we use it</li>
+</ul>
+<p>Just email us. We'll reply as soon as we can, and always within one month. There's no charge.</p>
+<p>If you're not happy with how we've handled your information, please tell us first so we can put it right. You also have the right to complain to the Portuguese data protection authority, the CNPD (Comissão Nacional de Proteção de Dados), at <a href="https://www.cnpd.pt" target="_blank" rel="noopener">cnpd.pt</a>.</p>
 
-<a class="back" href="./">← Back to our diary</a>
+<h2>Children</h2>
+<p>This site is meant for adults. If you're under 18, please ask a parent or guardian to contact us for you.</p>
+
+<h2>Changes to this policy</h2>
+<p>If we change how we handle your information, we'll update this page and the date at the top.</p>
+
+<a class="back" href="./">← Back to the website</a>
 </article>
 </div>
 </main>
-<script>
-/* fills in your name, email and place from the main settings if they're available */
-fetch('index.html').then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/window\.SITE=\{[\s\S]*?\n\};/);if(!m)return;let S;try{S=new Function(m[0].replace('window.SITE=','return ')+'')()}catch(_){return}
-const set=(k,v)=>{if(!v)return;document.querySelectorAll('[data-k="'+k+'"]').forEach(el=>{el.textContent=v;if(k==='email')el.href='mailto:'+v})};
-set('name',S.name);if(S.email)set('email',S.email);else document.querySelectorAll('[data-k="email"]').forEach(el=>{el.textContent='the contact form on this site';el.href='./#write'});set('location',S.location);set('processor',S.formService==='formspree'?'Netlify or your web host, and Formspree':S.formService==='email'?'your web host':'Netlify')}).catch(()=>{});
-</script>
 </body>
 </html>
