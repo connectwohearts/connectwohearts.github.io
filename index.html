@@ -1021,6 +1021,22 @@ html[class] .booth .bcard .btn.go:hover{background:#b3132a}
 .fbadge.nb{background:#c9a24a;color:#2a2219;transform:rotate(-3deg)}
 .card.elo{background-color:#fbf6ea}
 
+
+
+/* portfolio filters: clear active state */
+html[class] #filters .btn{transition:background .15s,transform .2s cubic-bezier(.3,1.6,.5,1)}
+html[class] #filters .btn:hover:not([aria-pressed="true"]){background:#f1d68a;transform:translateY(-1px)}
+html[class] #filters .btn[aria-pressed="true"]{background:#9b111e;border-color:#4e0810;color:#fff6e6;text-shadow:none}
+/* portfolio pages */
+.pager{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 10px;margin:34px auto 6px}
+.pager[hidden]{display:none}
+html[class] .pager .btn{min-width:42px;padding:6px 12px;font:15px/1 DotGothic16,monospace;background:#fbf3df;color:#2a2219;border:2px solid #2a2219;border-radius:8px;box-shadow:2px 2px 0 #2a2219;cursor:var(--hand),pointer;transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .15s}
+html[class] .pager .btn:nth-child(odd){transform:rotate(-1.5deg)}
+html[class] .pager .btn:nth-child(even){transform:rotate(1.2deg)}
+html[class] .pager .btn:hover:not([disabled]){background:#f1d68a;transform:translateY(-2px) rotate(0)}
+html[class] .pager .btn[aria-current]{background:#9b111e;border-color:#4e0810;color:#fff6e6;box-shadow:2px 2px 0 #2a2219}
+html[class] .pager .btn[disabled]{opacity:.35;cursor:default;box-shadow:none}
+
 /* rates: stronger buttons, 3 benefits + toggle, exclusivity, add-ons */
 .card li.x{display:none}
 .card.open li.x{display:list-item}
@@ -1636,8 +1652,8 @@ html.playing .phrt{animation:phup 3.2s ease-out infinite;animation-delay:var(--d
 </div>
 </div>
 </div>
-</div><div class="grid" id="grid" data-tape="clip"></div></div>
-<div class="status"><span id="count">10 object(s)</span><span id="where">Everything</span></div>
+</div><div class="grid" id="grid" data-tape="clip"></div><nav class="pager" id="pager" aria-label="Portfolio pages"></nav></div>
+<div class="status"><span id="count">10 object(s)</span><span id="where">View all</span></div>
 </div>
 </section>
 
@@ -2302,30 +2318,63 @@ window.SITE={
 
   // PHOTOS. Put the image in the photos folder and write its path in src, e.g. 'photos/monserrate.jpg'.
   // Leave src empty to keep the drawn stand-in (k). alt = a short description for screen readers and Google.
-  // c (category) must be one of: portraits, style, wellness, places
+  // c (category) must be one of: sea, coast, nature, towns, wildlife, portraits, style, wellness
   // The first 5 photos are pinned on the front board. thumb = optional small version for faster loading.
   photos:[
-{src:'photos/sintra-light.webp', thumb:'photos/sintra-light-sm.webp', alt:'Sunlight streaming through the trees onto a sparkling forest lake in Sintra', k:'fog',c:'places',cap:'Sintra, forest light',d:'Sintra',note:'Late sun through the trees and onto the lake. We stayed longer than we planned.'},
-{src:'photos/ericeira-sunset.webp', thumb:'photos/ericeira-sunset-sm.webp', alt:'The sun setting behind tall grass above the sea in Ericeira', k:'sea',c:'places',cap:'Ericeira, last light',d:'Ericeira',note:'Sunset over the sea in Ericeira, through the tall grass.'},
-{src:'photos/cascais-autumn.webp', thumb:'photos/cascais-autumn-sm.webp', alt:'A golden autumn tree against a terracotta wall and blue sky in Cascais', k:'fog',c:'places',cap:'Cascais, autumn gold',d:'Cascais',note:'Yellow leaves, a terracotta wall and a very blue sky.'},
-{src:'photos/ericeira-storm.webp', thumb:'photos/ericeira-storm-sm.webp', alt:'A stormy sky over the seafront promenade and the ocean in Ericeira', k:'sea',c:'places',cap:'Ericeira, stormy blue',d:'Ericeira',note:'Grey sky and one patch of light over the water. We left when the rain started.'},
-{src:'photos/sintra-coast.webp', thumb:'photos/sintra-coast-sm.webp', alt:'Wild dried flowers and succulents growing on the Sintra coast', k:'fog',c:'places',cap:'Sintra, wild coast',d:'Sintra',note:'Dried wildflowers and ice plant on the cliffs by the sea.'},
-{src:'photos/nazare-bay.webp', thumb:'photos/nazare-bay-sm.webp', alt:"The whole bay of Nazaré seen from above: orange roofs, a wide sandy beach and the harbour at the far end", k:'sea',c:'places',cap:"Nazaré, from the top",d:'Nazaré',note:"The whole bay from the Sítio viewpoint. Orange roofs, wide sand and the harbour right at the end."},
-{src:'photos/nazare-lighthouse.webp', thumb:'photos/nazare-lighthouse-sm.webp', alt:"The red lighthouse of Nazaré with its weather vane against a deep blue sky", k:'sea',c:'places',cap:"Nazaré, red lighthouse",d:'Nazaré',note:"The little red lighthouse above the big waves, under a sky this blue."},
-{src:'photos/nazare-gull.webp', thumb:'photos/nazare-gull-sm.webp', alt:"A seagull on the clifftop with the beach and surf blurred far below", k:'sea',c:'places',cap:"Nazaré, a local",d:'Nazaré',note:"A gull on the clifftop wall, with the beach and the surf far below."},
-{src:'photos/nazare-sanctuary.webp', thumb:'photos/nazare-sanctuary-sm.webp', alt:"The two stone bell towers and clock of the Nazaré sanctuary against a blue sky", k:'sea',c:'places',cap:"Nazaré, sanctuary bells",d:'Nazaré',note:"Two bell towers at the Sítio, the clock close to noon."},
-{src:'photos/nazare-cliff-paths.webp', thumb:'photos/nazare-cliff-paths-sm.webp', alt:"Sandy paths winding through green clifftop grass above the sea in Nazaré, with people walking", k:'sea',c:'places',cap:"Nazaré, cliff paths",d:'Nazaré',note:"Sandy paths through the green on the clifftop. Everyone heading to the edge to see the sea."},
-{src:'photos/nazare-wheel.webp', thumb:'photos/nazare-wheel-sm.webp', alt:"A white Ferris wheel seen from below against a cloudless blue sky, with a pine tree at the edge", k:'sea',c:'places',cap:"Nazaré, white wheel",d:'Nazaré',note:"A Ferris wheel against a cloudless sky, with one pine tree sneaking in."},
-{src:'photos/nazare-wind.webp', thumb:'photos/nazare-wind-sm.webp', alt:"Wind turbines on pine-covered hills near Nazaré, framed through soft green leaves", k:'sea',c:'places',cap:"Near Nazaré, wind turbines",d:'Nazaré',note:"Wind turbines on the pine hills, framed through soft green leaves."},
-{src:'photos/park-white-duck.webp', thumb:'photos/park-white-duck-sm.webp', alt:"A white duck on dark green water with drops falling from its beak", k:'fog',c:'places',cap:"White duck, dark water",d:"Caldas da Rainha",note:"Water dripping from its beak, ripples all around."},
-{src:'photos/obidos-lone-pine.webp', thumb:'photos/obidos-lone-pine-sm.webp', alt:"A single tall pine tree against a clear blue sky with round pines behind", k:'fog',c:'places',cap:"Lone pine",d:"Lagoa de Óbidos",note:"One tall pine standing on its own, with the round ones lined up behind it."},
-{src:'photos/park-canopy.webp', thumb:'photos/park-canopy-sm.webp', alt:"Looking up into a canopy of spring leaves and winding branches against blue sky", k:'fog',c:'places',cap:"Spring canopy",d:"Caldas da Rainha",note:"Looking straight up: new leaves on old branches."},
-{src:'photos/foz-kites.webp', thumb:'photos/foz-kites-sm.webp', alt:"Colourful kites over a sparkling lagoon and sandbank where it meets the sea", k:'fog',c:'places',cap:"Kite day",d:"Foz do Arelho",note:"Dozens of kites over the lagoon, right where it meets the sea."},
-{src:'photos/park-statue.webp', thumb:'photos/park-statue-sm.webp', alt:"A pale stone statue of a woman reaching out, half hidden among green leaves", k:'fog',c:'places',cap:"Garden statue",d:"Caldas da Rainha",note:"A stone figure half hidden in the green, reaching for the light."},
-{src:'photos/obidos-heron.webp', thumb:'photos/obidos-heron-sm.webp', alt:"A calm lagoon with a heron standing at the reedy water’s edge", k:'fog',c:'places',cap:"Heron on the lagoon",d:"Lagoa de Óbidos",note:"Look closely: a heron at the water’s edge, waiting."},
-{src:'photos/park-mallards.webp', thumb:'photos/park-mallards-sm.webp', alt:"Two mallard ducks swimming through reflections of trees", k:'fog',c:'places',cap:"Two mallards",d:"Caldas da Rainha",note:"Two drakes gliding through the reflections of the trees."},
-{src:'photos/obidos-barrosa-trail.webp', thumb:'photos/obidos-barrosa-trail-sm.webp', alt:"A sandy path through green grass leading to a wooden signpost", k:'fog',c:'places',cap:"Barrosa trail",d:"Lagoa de Óbidos",note:"A sandy path and a wooden sign pointing to the bird observatory."},
-{src:'photos/park-branches.webp', thumb:'photos/park-branches-sm.webp', alt:"Thick arching branches and bright spring leaves seen from below", k:'fog',c:'places',cap:"Old branches, new leaves",d:"Caldas da Rainha",note:"Arching branches catching the midday sun."}
+{src:'photos/sintra-light.webp', thumb:'photos/sintra-light-sm.webp', fx:50, alt:'Sunlight streaming through the trees onto a sparkling forest lake in Sintra', k:'fog',c:'nature',cap:'Sintra, forest light',d:'Sintra',note:'Late sun through the trees and onto the lake. We stayed longer than we planned.'},
+{src:'photos/ericeira-sunset.webp', thumb:'photos/ericeira-sunset-sm.webp', fx:50, alt:'The sun setting behind tall grass above the sea in Ericeira', k:'sea',c:'coast',cap:'Ericeira, last light',d:'Ericeira',note:'Sunset over the sea in Ericeira, through the tall grass.'},
+{src:'photos/cascais-autumn.webp', thumb:'photos/cascais-autumn-sm.webp', fx:60, alt:'A golden autumn tree against a terracotta wall and blue sky in Cascais', k:'fog',c:'nature',cap:'Cascais, autumn gold',d:'Cascais',note:'Yellow leaves, a terracotta wall and a very blue sky.'},
+{src:'photos/ericeira-storm.webp', thumb:'photos/ericeira-storm-sm.webp', fx:55, alt:'A stormy sky over the seafront promenade and the ocean in Ericeira', k:'sea',c:'coast',cap:'Ericeira, stormy blue',d:'Ericeira',note:'Grey sky and one patch of light over the water. We left when the rain started.'},
+{src:'photos/sintra-coast.webp', thumb:'photos/sintra-coast-sm.webp', fx:50, alt:'Wild dried flowers and succulents growing on the Sintra coast', k:'fog',c:'nature',cap:'Sintra, wild coast',d:'Sintra',note:'Dried wildflowers and ice plant on the cliffs by the sea.'},
+{src:'photos/nazare-bay.webp', thumb:'photos/nazare-bay-sm.webp', fx:55, alt:"The whole bay of Nazaré seen from above: orange roofs, a wide sandy beach and the harbour at the far end", k:'sea',c:'towns',cap:"Nazaré, from the top",d:'Nazaré',note:"The whole bay from the Sítio viewpoint. Orange roofs, wide sand and the harbour right at the end."},
+{src:'photos/nazare-lighthouse.webp', thumb:'photos/nazare-lighthouse-sm.webp', fx:47, alt:"The red lighthouse of Nazaré with its weather vane against a deep blue sky", k:'sea',c:'towns',cap:"Nazaré, red lighthouse",d:'Nazaré',note:"The little red lighthouse above the big waves, under a sky this blue."},
+{src:'photos/nazare-gull.webp', thumb:'photos/nazare-gull-sm.webp', fx:70, alt:"A seagull on the clifftop with the beach and surf blurred far below", k:'sea',c:'wildlife',cap:"Nazaré, a local",d:'Nazaré',note:"A gull on the clifftop wall, with the beach and the surf far below."},
+{src:'photos/nazare-sanctuary.webp', thumb:'photos/nazare-sanctuary-sm.webp', fx:60, alt:"The two stone bell towers and clock of the Nazaré sanctuary against a blue sky", k:'sea',c:'towns',cap:"Nazaré, sanctuary bells",d:'Nazaré',note:"Two bell towers at the Sítio, the clock close to noon."},
+{src:'photos/nazare-cliff-paths.webp', thumb:'photos/nazare-cliff-paths-sm.webp', fx:50, alt:"Sandy paths winding through green clifftop grass above the sea in Nazaré, with people walking", k:'sea',c:'coast',cap:"Nazaré, cliff paths",d:'Nazaré',note:"Sandy paths through the green on the clifftop. Everyone heading to the edge to see the sea."},
+{src:'photos/nazare-wheel.webp', thumb:'photos/nazare-wheel-sm.webp', fx:52, alt:"A white Ferris wheel seen from below against a cloudless blue sky, with a pine tree at the edge", k:'sea',c:'towns',cap:"Nazaré, white wheel",d:'Nazaré',note:"A Ferris wheel against a cloudless sky, with one pine tree sneaking in."},
+{src:'photos/nazare-wind.webp', thumb:'photos/nazare-wind-sm.webp', fx:30, alt:"Wind turbines on pine-covered hills near Nazaré, framed through soft green leaves", k:'sea',c:'nature',cap:"Near Nazaré, wind turbines",d:'Nazaré',note:"Wind turbines on the pine hills, framed through soft green leaves."},
+{src:'photos/park-white-duck.webp', thumb:'photos/park-white-duck-sm.webp', fx:38, alt:"A white duck on dark green water with drops falling from its beak", k:'fog',c:'wildlife',cap:"White duck, dark water",d:"Caldas da Rainha",note:"Water dripping from its beak, ripples all around."},
+{src:'photos/obidos-lone-pine.webp', thumb:'photos/obidos-lone-pine-sm.webp', fx:42, alt:"A single tall pine tree against a clear blue sky with round pines behind", k:'fog',c:'nature',cap:"Lone pine",d:"Lagoa de Óbidos",note:"One tall pine standing on its own, with the round ones lined up behind it."},
+{src:'photos/park-canopy.webp', thumb:'photos/park-canopy-sm.webp', fx:50, alt:"Looking up into a canopy of spring leaves and winding branches against blue sky", k:'fog',c:'nature',cap:"Spring canopy",d:"Caldas da Rainha",note:"Looking straight up: new leaves on old branches."},
+{src:'photos/foz-kites.webp', thumb:'photos/foz-kites-sm.webp', fx:70, alt:"Colourful kites over a sparkling lagoon and sandbank where it meets the sea", k:'fog',c:'coast',cap:"Kite day",d:"Foz do Arelho",note:"Dozens of kites over the lagoon, right where it meets the sea."},
+{src:'photos/park-statue.webp', thumb:'photos/park-statue-sm.webp', fx:44, alt:"A pale stone statue of a woman reaching out, half hidden among green leaves", k:'fog',c:'towns',cap:"Garden statue",d:"Caldas da Rainha",note:"A stone figure half hidden in the green, reaching for the light."},
+{src:'photos/obidos-heron.webp', thumb:'photos/obidos-heron-sm.webp', fx:30, alt:"A calm lagoon with a heron standing at the reedy water’s edge", k:'fog',c:'wildlife',cap:"Heron on the lagoon",d:"Lagoa de Óbidos",note:"Look closely: a heron at the water’s edge, waiting."},
+{src:'photos/park-mallards.webp', thumb:'photos/park-mallards-sm.webp', fx:28, alt:"Two mallard ducks swimming through reflections of trees", k:'fog',c:'wildlife',cap:"Two mallards",d:"Caldas da Rainha",note:"Two drakes gliding through the reflections of the trees."},
+{src:'photos/obidos-barrosa-trail.webp', thumb:'photos/obidos-barrosa-trail-sm.webp', fx:58, alt:"A sandy path through green grass leading to a wooden signpost", k:'fog',c:'nature',cap:"Barrosa trail",d:"Lagoa de Óbidos",note:"A sandy path and a wooden sign pointing to the bird observatory."},
+{src:'photos/park-branches.webp', thumb:'photos/park-branches-sm.webp', fx:55, alt:"Thick arching branches and bright spring leaves seen from below", k:'fog',c:'nature',cap:"Old branches, new leaves",d:"Caldas da Rainha",note:"Arching branches catching the midday sun."},
+{src:'photos/coast-green-edge.webp', thumb:'photos/coast-green-edge-sm.webp', fx:80, alt:"Waves rolling in seen over the top of green coastal shrubs", k:'sea',c:'sea',cap:"Green edge, white water",d:"Sintra coast",note:"Waves rolling in, seen over the top of the coastal shrubs."},
+{src:'photos/coast-into-light.webp', thumb:'photos/coast-into-light-sm.webp', fx:50, alt:"Sunlit waves breaking below a gap in dark coastal bushes", k:'sea',c:'sea',cap:"Into the light",d:"Sintra coast",note:"Sun on the water and a gap in the bushes down to the sea."},
+{src:'photos/coast-silver-sea.webp', thumb:'photos/coast-silver-sea-sm.webp', fx:50, alt:"The ocean sparkling silver under a hazy sky", k:'sea',c:'sea',cap:"Silver sea",d:"Sintra coast",note:"The whole ocean lit up like glitter."},
+{src:'photos/coast-sea-mist.webp', thumb:'photos/coast-sea-mist-sm.webp', fx:20, alt:"Sea spray drifting over tall cliffs above a long beach and rolling waves", k:'sea',c:'coast',cap:"Sea mist on the cliffs",d:"Sintra coast",note:"Spray hanging over the cliffs as far as you can see."},
+{src:'photos/arrabida-branches.webp', thumb:'photos/arrabida-branches-sm.webp', fx:65, alt:"Turquoise sea and a green hillside with a white house, framed by bare branches", k:'sea',c:'coast',cap:"Through the branches",d:"Arrábida",note:"Turquoise water and a white house on the hill, framed by the trees."},
+{src:'photos/arrabida-cove.webp', thumb:'photos/arrabida-cove-sm.webp', fx:75, alt:"A hidden cove with clear green water, limestone caves and flowering prickly pears", k:'sea',c:'coast',cap:"Hidden cove",d:"Arrábida",note:"Clear green water, limestone caves and prickly pears in flower."},
+{src:'photos/arrabida-boats.webp', thumb:'photos/arrabida-boats-sm.webp', fx:78, alt:"Two small boats in a turquoise bay below green wooded hills", k:'sea',c:'coast',cap:"Boats in the bay",d:"Arrábida",note:"Two boats resting in the turquoise water below the green hills."},
+{src:'photos/arrabida-rocks.webp', thumb:'photos/arrabida-rocks-sm.webp', fx:85, alt:"Calm blue water beside mossy rocks with a striped beacon on the horizon", k:'sea',c:'coast',cap:"Calm water, old rocks",d:"Arrábida",note:"Rocks on the shore and a striped beacon far off on the horizon."},
+{src:'photos/arrabida-ridge.webp', thumb:'photos/arrabida-ridge-sm.webp', fx:45, alt:"View from a green ridge down a valley to the open sea", k:'sea',c:'nature',cap:"From the ridge",d:"Arrábida",note:"The hills open up and the sea fills the gap."},
+{src:'photos/espichel-golden-grass.webp', thumb:'photos/espichel-golden-grass-sm.webp', fx:75, alt:"Golden wild grass on a clifftop in front of the sea at sunset", k:'sea',c:'coast',cap:"Golden hour grass",d:"Cabo Espichel",note:"Wild grass on the clifftop catching the last of the light."},
+{src:'photos/espichel-sandstone.webp', thumb:'photos/espichel-sandstone-sm.webp', fx:65, alt:"A dirt track running past layered golden sandstone cliffs", k:'sea',c:'coast',cap:"Layers of gold",d:"Cabo Espichel",note:"A dirt track running past striped sandstone cliffs."},
+{src:'photos/espichel-cliffs.webp', thumb:'photos/espichel-cliffs-sm.webp', fx:35, alt:"Golden cliffs and dark rock ledges meeting the sea in evening light", k:'sea',c:'coast',cap:"Cliffs at golden hour",d:"Cabo Espichel",note:"Soft evening light on the cliffs and the rocks below."},
+{src:'photos/albufeira-pines.webp', thumb:'photos/albufeira-pines-sm.webp', fx:50, alt:"Tall pine trees along the far bank of a rippling lagoon", k:'sea',c:'nature',cap:"Pines by the lagoon",d:"Lagoa de Albufeira",note:"Tall pines along the far bank, the water ruffled by the wind."},
+{src:'photos/meco-footprints.webp', thumb:'photos/meco-footprints-sm.webp', fx:35, alt:"Footprints in golden sand leading to the sea under a low bright sun", k:'sea',c:'sea',cap:"Footprints at sunset",d:"Meco",note:"Low sun, warm sand and a trail of footprints to the water."},
+{src:'photos/coast-deep-blue.webp', thumb:'photos/coast-deep-blue-sm.webp', fx:35, alt:"Lines of deep blue swell rolling in from a calm horizon", k:'sea',c:'sea',cap:"Deep blue",d:"Sintra coast",note:"Lines of swell rolling in from a calm horizon."},
+{src:'photos/coast-cliff-edge.webp', thumb:'photos/coast-cliff-edge-sm.webp', fx:50, alt:"Looking straight down a cliff at white water meeting brown sand", k:'sea',c:'sea',cap:"From the cliff edge",d:"Sintra coast",note:"Looking straight down: white water meeting soft brown sand."},
+{src:'photos/coast-green-hill.webp', thumb:'photos/coast-green-hill-sm.webp', fx:15, alt:"A green scrub-covered hill with three white rocks under a deep blue sky", k:'sea',c:'nature',cap:"Green hill, blue sky",d:"Sintra coast",note:"Nothing but scrub, three white rocks and a very blue sky."},
+{src:'photos/coast-trail-marker.webp', thumb:'photos/coast-trail-marker-sm.webp', fx:65, alt:"A sandy coastal path with a striped trail marker post and hazy hills behind", k:'sea',c:'nature',cap:"Trail marker",d:"Sintra coast",note:"A sandy path, a striped trail post and the Sintra hills in the haze."},
+{src:'photos/coast-gap-to-sea.webp', thumb:'photos/coast-gap-to-sea-sm.webp', fx:50, alt:"A grassy dip in the clifftop opening onto the sea, with a rock in the foreground", k:'sea',c:'coast',cap:"A gap to the sea",d:"Sintra coast",note:"The grass dips and the Atlantic fills the space."},
+{src:'photos/coast-cliff-village.webp', thumb:'photos/coast-cliff-village-sm.webp', fx:65, alt:"Houses on top of golden cliffs above a bay of big rolling waves", k:'sea',c:'towns',cap:"Village on the cliffs",d:"Sintra coast",note:"Big swell rolling in under the houses on the cliff."},
+{src:'photos/coast-mossy-rocks.webp', thumb:'photos/coast-mossy-rocks-sm.webp', fx:80, alt:"Waves washing over sand around green mossy rocks", k:'sea',c:'sea',cap:"Mossy rocks, rough sea",d:"Sintra coast",note:"Green rocks at the waterline with the waves pulling back."},
+{src:'photos/coast-two-rocks.webp', thumb:'photos/coast-two-rocks-sm.webp', fx:50, alt:"Two mossy rocks on an empty beach seen through soft wild grass", k:'sea',c:'coast',cap:"Two rocks",d:"Sintra coast",note:"Two mossy rocks on an empty beach, seen through the wild grass."},
+{src:'photos/arrabida-fishing.webp', thumb:'photos/arrabida-fishing-sm.webp', fx:35, alt:"Two fishing rods resting on rocks above clear turquoise water", k:'sea',c:'sea',cap:"Gone fishing",d:"Arrábida",note:"Two rods resting on the rocks above water this clear."},
+{src:'photos/espichel-red-headland.webp', thumb:'photos/espichel-red-headland-sm.webp', fx:35, alt:"A headland of golden and red rock with waves breaking at its foot", k:'sea',c:'coast',cap:"Red rocks headland",d:"Cabo Espichel",note:"Evening light on the headland and its red rocks."},
+{src:'photos/espichel-gold-wall.webp', thumb:'photos/espichel-gold-wall-sm.webp', fx:65, alt:"A tall layered golden cliff above a small beach with breaking waves", k:'sea',c:'coast',cap:"Wall of gold",d:"Cabo Espichel",note:"Layered cliffs glowing gold above a small beach."},
+{src:'photos/espichel-winding-path.webp', thumb:'photos/espichel-winding-path-sm.webp', fx:35, alt:"A dirt path winding down through golden grass and green scrub", k:'sea',c:'nature',cap:"The winding path",d:"Cabo Espichel",note:"A dirt path curling down through dry grass and green scrub."},
+{src:'photos/albufeira-hills.webp', thumb:'photos/albufeira-hills-sm.webp', fx:27, alt:"A lagoon with pine forest and a green hill behind under blue sky", k:'sea',c:'nature',cap:"Lagoon and hills",d:"Lagoa de Albufeira",note:"Still water, tall pines and the green hill behind."},
+{src:'photos/albufeira-framed.webp', thumb:'photos/albufeira-framed-sm.webp', fx:27, alt:"A rippling lagoon seen through green bushes, with pines on the far bank", k:'sea',c:'nature',cap:"Framed by leaves",d:"Lagoa de Albufeira",note:"The lagoon peeking through the bushes on the bank."},
+{src:'photos/nazare-sea-glass.webp', thumb:'photos/nazare-sea-glass-sm.webp', fx:50, alt:"Soft pale green sea water streaked with white foam", k:'sea',c:'sea',cap:"Sea glass",d:"Nazaré",note:"Soft green water and foam, nothing else."},
+{src:'photos/nazare-the-crash.webp', thumb:'photos/nazare-the-crash-sm.webp', fx:50, alt:"A wave breaking hard in a moody grey-green sea", k:'sea',c:'sea',cap:"The crash",d:"Nazaré",note:"A wave breaking hard on a grey day."},
+{src:'photos/nazare-rocks-foam.webp', thumb:'photos/nazare-rocks-foam-sm.webp', fx:50, alt:"Dark rocks surrounded by white foam and green water on a grey day", k:'sea',c:'sea',cap:"Rocks in the foam",d:"Nazaré",note:"Grey morning, green water and the rocks holding on."},
+{src:'photos/nazare-fog-path.webp', thumb:'photos/nazare-fog-path-sm.webp', fx:65, alt:"A cliff path with a wooden fence disappearing into thick sea fog", k:'sea',c:'coast',cap:"Path into the fog",d:"Nazaré",note:"A path along the cliff disappearing into the sea fog."},
+{src:'photos/nazare-golden-wave.webp', thumb:'photos/nazare-golden-wave-sm.webp', fx:65, alt:"Late sun catching the white crest of a breaking wave", k:'sea',c:'sea',cap:"Golden wave",d:"Nazaré",note:"Late sun catching the top of a breaking wave."}
 ],
 
   // FILMS. Put an .mp4 in the films folder and write its path in src, e.g. 'films/guincho.mp4'.
@@ -2594,7 +2643,7 @@ const tick=()=>{const d=new Date();$('#clock').textContent=d.toLocaleTimeString(
 document.addEventListener('click',e=>{const b=e.target.closest('[data-min]');if(!b)return;const w=b.closest('.win');const m=w.classList.toggle('min');b.setAttribute('aria-expanded',String(!m));if(w.contains(board))layout(true)});
 
 const S=window.SITE||{};
-const CATS={portraits:'Portraits',style:'Fashion & beauty',wellness:'Wellness',places:'Places & lifestyle'};
+const CATS={sea:'Sea & waves',coast:'Cliffs & coast',nature:'Nature & trails',towns:'Towns & landmarks',wildlife:'Wildlife',portraits:'Portraits',style:'Fashion & beauty',wellness:'Wellness',places:'Places'};
 const PHOTOS=S.photos,REELS=S.films,RATES=S.rates;
 {const F=S.faq||[],box=document.getElementById('faqlist');if(box&&F.length){const groups=[];F.forEach(f=>{let g=groups.find(x=>x.n===f.g);if(!g){g={n:f.g,i:[]};groups.push(g)}g.i.push(f)});
   const fmt=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/\[([^\]]+)\]/g,'<mark class="todo">[$1]</mark>').replace(/livroreclamacoes\.pt/g,'<a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">livroreclamacoes.pt</a>');
@@ -2635,7 +2684,7 @@ for(let n=0;n<45;n++){const x=rnd()*300,y=rnd()*150*rnd();s+=`<ellipse cx="${x.t
 for(let n=0;n<130;n++){const x=rnd()*300,y=rnd()*160*rnd()+rnd()*12;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(3+rnd()*4).toFixed(1)}" fill="${rnd()>.5?'#c2185b':'#e0457b'}"/>`}}
 return `<svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${d}</defs>${s}</svg>`}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pic=(p,big)=>p&&p.src?(p.thumb?`<img src="${esc(big?p.src:p.thumb)}" srcset="${esc(p.thumb)} 640w, ${esc(p.src)} 1400w" sizes="${big?'(max-width:900px) 92vw, 720px':'(max-width:640px) 40vw, 240px'}" alt="${esc(p.alt||p.cap||'')}" loading="lazy" decoding="async">`:`<img src="${esc(p.src)}" alt="${esc(p.alt||p.cap||'')}" loading="lazy" decoding="async">`):scene((p&&p.k)||'portrait');
+const pic=(p,big)=>p&&p.src?(p.thumb?`<img src="${esc(big?p.src:p.thumb)}" srcset="${esc(p.thumb)} 640w, ${esc(p.src)} 1400w" sizes="${big?'(max-width:900px) 92vw, 720px':'(max-width:640px) 40vw, 240px'}" alt="${esc(p.alt||p.cap||'')}"${!big&&p.fx!=null?` style="object-position:${+p.fx}% 50%"`:''} loading="lazy" decoding="async">`:`<img src="${esc(p.src)}" alt="${esc(p.alt||p.cap||'')}" loading="lazy" decoding="async">`):scene((p&&p.k)||'portrait');
 const ME=S.portrait?{src:S.portrait,alt:S.name||''}:{k:'duo'};
 const pol=(p,n,r,cls='',extra='')=>`<button class="pol ${cls}" data-i="${n}" style="--r:${r}deg" aria-label="Open photo: ${esc(p.cap)}"><span class="tape"></span><span class="ph">${pic(p)}</span><span class="cap">${esc(p.cap)}${extra}</span></button>`;
 
@@ -2679,14 +2728,15 @@ if(reduced||!('IntersectionObserver' in window)){btn.hidden=true}else{
  btn.addEventListener('click',play)}}
 
 /* diary */
-let filt='all';
+let filt='all',pg=1;const PER=12;
 const grid=$('#grid'),filters=$('#filters');
 function renderDiary(){const list=PHOTOS.map((p,n)=>[p,n]).filter(([p])=>filt==='all'||p.c===filt);
-filters.innerHTML=[['all','Everything',PHOTOS.length],...Object.entries(CATS).map(([k,v])=>[k,v,PHOTOS.filter(p=>p.c===k).length]).filter(x=>x[2]>0)].map(([k,v,c])=>`<button class="btn" data-f="${k}" aria-pressed="${k===filt}">${v} (${c})</button>`).join('');
-grid.innerHTML=list.map(([p,n],j)=>pol(p,n,((j*37)%7-3)*.9,'',`<small>${esc(p.d)}</small>`)).join('');
+filters.innerHTML=[['all','View all',PHOTOS.length],...Object.entries(CATS).map(([k,v])=>[k,v,PHOTOS.filter(p=>p.c===k).length]).filter(x=>x[2]>0)].map(([k,v,c])=>`<button class="btn" data-f="${k}" aria-pressed="${k===filt}">${v} (${c})</button>`).join('');
+const pages=Math.max(1,Math.ceil(list.length/PER));if(pg>pages)pg=pages;const view=list.slice((pg-1)*PER,pg*PER);grid.innerHTML=view.map(([p,n],j)=>pol(p,n,((j*37)%7-3)*.9,'',`<small>${esc(p.d)}</small>`)).join('');const pager=$('#pager');pager.hidden=pages<2;pager.innerHTML=pages<2?'':`<button class="btn pgo" data-p="${pg-1}" ${pg===1?'disabled':''} aria-label="Previous page">‹ prev</button>`+Array.from({length:pages},(_,k)=>`<button class="btn pnum" data-p="${k+1}" ${k+1===pg?'aria-current="page"':''} aria-label="Page ${k+1}">${k+1}</button>`).join('')+`<button class="btn pgo" data-p="${pg+1}" ${pg===pages?'disabled':''} aria-label="Next page">next ›</button>`;
 grid.dataset.ids=list.map(x=>x[1]).join(',');
-$('#count').textContent=`${list.length} object(s)`;$('#where').textContent=filt==='all'?'Everything':CATS[filt]}
-filters.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;try{localStorage.setItem('cd-filt',filt)}catch(_){}renderDiary()});
+$('#count').textContent=`${list.length} object(s)`+(list.length>PER?` · page ${pg} of ${Math.ceil(list.length/PER)}`:'');$('#where').textContent=filt==='all'?'View all':CATS[filt]}
+filters.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;pg=1;try{localStorage.setItem('cd-filt',filt)}catch(_){}renderDiary()});
+$('#pager').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b||b.disabled)return;pg=+b.dataset.p;renderDiary();const t=grid.getBoundingClientRect().top+scrollY-110;scrollTo({top:t,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 grid.addEventListener('click',e=>{const el=e.target.closest('.pol');if(el)openLB(+el.dataset.i,grid.dataset.ids.split(',').map(Number),el)});
 try{const f=localStorage.getItem('cd-filt');if(f&&(f==='all'||CATS[f]))filt=f}catch(_){}
 renderDiary();
@@ -2769,12 +2819,12 @@ $('#cframe').textContent=`${String(cIdx+1).padStart(3,'0')}/${String(L.length).p
 $('#cexp').textContent=`${SPEEDS[spd]}  ${['F2.0','F2.8','F4','F5.6'][n%4]}  ISO${[200,400,800,160][n%4]}`;hist(n);
 const a=$('#caf');a.classList.remove('lock');void a.offsetWidth;a.classList.add('lock');if(user)sfx('beep')}
 const step2=(d,u=true)=>{cIdx+=d;camShow(d,u)};
-const FKEYS=['all',...Object.keys(CATS)];
+const FKEYS=['all',...Object.keys(CATS).filter(k=>PHOTOS.some(p=>p.c===k))];
 $('#clt').onclick=()=>step2(-1);$('#crt').onclick=()=>step2(1);
 $('#cup').onclick=()=>{film=(film+1)%FILMS.length;$('#cshot').style.filter=FILMS[film][1];$('#cfilm').textContent=FILMS[film][0];toast(`Film: ${FILMS[film][0]}`)};
 $('#cdn').onclick=()=>{const g=$('#cgridl').classList.toggle('off');toast(g?'Grid off':'Grid on')};
 $('#cdisp').onclick=()=>{$('#covl').classList.toggle('off')};
-$('#cq').onclick=()=>{filt=FKEYS[(FKEYS.indexOf(filt)+1)%FKEYS.length];try{localStorage.setItem('cd-filt',filt)}catch(_){}renderDiary();cIdx=0;camShow(1,true);toast(`Roll: ${filt==='all'?'Everything':CATS[filt]}`)};
+$('#cq').onclick=()=>{filt=FKEYS[(FKEYS.indexOf(filt)+1)%FKEYS.length];try{localStorage.setItem('cd-filt',filt)}catch(_){}renderDiary();cIdx=0;camShow(1,true);toast(`Roll: ${filt==='all'?'View all':CATS[filt]}`)};
 $('#cok').onclick=()=>{const L=camList();if(L.length)openLB(L[cIdx],L,$('#cok'))};
 $('#cdial').onclick=()=>{spd=(spd+1)%SPEEDS.length;$('#cdial').style.setProperty('--dp',spd*6+'px');camShow(1,false);toast(`Shutter ${SPEEDS[spd]}`)};
 $('#cshut').onclick=()=>{const f=$('#cflash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');sfx('click');frames=frames?frames-1:27;$('#cleft').textContent=frames;toast(frames?`Click! ${frames} frames left`:'Roll finished. Reloading…')};
