@@ -1005,6 +1005,33 @@ html[class] .booth .bcard .btn.go:hover{background:#b3132a}
 @keyframes sstwinkle{0%{transform:translate(-50%,-50%) scale(1);opacity:1}30%{transform:translate(-50%,-50%) scale(.72);opacity:.75}55%{transform:translate(-50%,-50%) scale(1.12);opacity:1}80%{transform:translate(-50%,-50%) scale(.5);opacity:.35}}
 @media(prefers-reduced-motion:reduce){#ss .ssk{animation:none}}
 
+
+/* rates: stronger buttons, 3 benefits + toggle, exclusivity, add-ons */
+.card li.x{display:none}
+.card.open li.x{display:list-item}
+.card li.tog{list-style:none;margin-left:-18px}
+.seeall{padding:0;border:0;background:none;color:#7a2f4a;font:15px/1.6 DotGothic16,monospace;text-decoration:underline;text-decoration-style:wavy;text-underline-offset:4px;cursor:var(--hand),pointer}
+.seeall:hover{color:#9b111e}
+html[class] .card .btn.cta{background:#9b111e;border-color:#4e0810;color:#fff6e6;text-shadow:none;font-size:18px;padding:8px 22px;box-shadow:3px 3px 0 #2a2219}
+html[class] .card .btn.cta:hover{background:#b3132a}
+html[class] .card .btn.lite{background:rgb(255 255 255/.6);color:#2a2219;font-size:15px;box-shadow:2px 2px 0 #2a2219}
+html[class] .card .btn.lite:hover{background:#f1d68a}
+.excl{margin:14px 0 0;padding:10px 14px;border:2px dashed rgb(155 17 30/.5);border-radius:8px;background:rgb(255 244 214/.7);font-size:14px;line-height:1.5;color:#4a2a30}
+.excl b{display:block;margin-bottom:2px;font:700 16px "Pixelify Sans",monospace;color:#9b111e;letter-spacing:.04em}
+.card.feat .excl{grid-column:1/-1;grid-row:4}
+.extras{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 12px;margin:30px auto 0;max-width:900px}
+.extras .exh{font:700 20px/1 Caveat,cursive;color:#9b111e;margin-right:4px}
+.extras .chip{padding:6px 14px;border:2px solid #2a2219;border-radius:999px;background:#fbf3df;box-shadow:2px 2px 0 #2a2219;font-size:15px;color:#2a2219;transform:rotate(var(--rt,-1deg))}
+.extras .chip:nth-child(odd){--rt:1.2deg}
+.extras .exn{font-size:14px;color:#6e6254}
+
+
+/* bold prices with a marker highlight + grow on hover */
+.card .price .amt{display:inline-block;font-weight:700;-webkit-text-stroke:.9px currentColor;paint-order:stroke fill;padding:0 6px;margin-left:-6px;border-radius:4px;transform-origin:left 70%;background:linear-gradient(100deg,transparent 2%,rgb(241 214 138/.95) 4% 96%,transparent 98%) 0 85%/0% 55% no-repeat;transition:background-size .35s cubic-bezier(.3,.8,.3,1),transform .35s cubic-bezier(.3,1.6,.5,1),color .2s;cursor:var(--hand),default}
+.card .price:hover .amt,.card .price .amt:hover{background-size:100% 55%;transform:scale(1.35) rotate(-2deg);color:#9b111e}
+.card:hover .price{transform:none}
+@media(prefers-reduced-motion:reduce){.card .price .amt{transition:none}}
+
 /* ===== art styles (preview: ?art=a paper · b sketch · c glossy) ===== */
 /* A · PAPER & TAPE: real paper, kraft tape title strips, deckled edges, soft lifelike shadows */
 html.art-a .win:not(.journal){isolation:isolate;background:none;border:0;border-radius:0;padding:0 10px 12px;box-shadow:none}
@@ -1611,6 +1638,7 @@ html.playing .phrt{animation:phup 3.2s ease-out infinite;animation-delay:var(--d
 <h2 data-tw>Rates</h2>
 <p class="lede">All-in starting prices, with VAT and travel around Lisbon, Sintra and Cascais included. Tell us what you need and we'll send your exact quote within 48 hours.</p>
 <div class="cards" id="cards"></div>
+<div class="extras"><span class="exh">Make it extra special</span><span class="chip">+ extra hour</span><span class="chip">+ rush delivery</span><span class="chip">+ printed photos</span><span class="chip">+ photo album</span><span class="exn">Just ask when you book.</span></div>
 </div>
 <div class="status"><span>5 packages</span><span>All prices include VAT and travel around Lisbon, Sintra and Cascais · further afield for a small fee</span></div>
 </div>
@@ -2274,11 +2302,11 @@ window.SITE={
 
   // RATES. t = title, p = price text, l = what's included, o = which form subject it selects, f:1 = featured (full width)
   rates:[
-{t:'Full day: photo + film',p:'starting from €1450',r:-.4,f:1,l:['a full day of shooting, up to 8 hours','photography + videography by both of us','your edited photos and a highlight film','a USB flash drive + private online gallery','sneak peek in about a week, full gallery in 4–6 weeks, film in 6–8 weeks'],o:'Full day: photo + film'},
-{t:'Portrait session',p:'starting from €250',r:-1.5,l:['1 hour, one location, both of us','25 edited photos','private online gallery','a few behind-the-scenes clips','gallery in 2–3 weeks'],o:'Portrait session'},
-{t:'Brand & product photos',p:'starting from €550',r:1.2,l:['half day, up to 6 products','30 edited images','styling and props included','web and social crops','delivered in 2–3 weeks'],o:'Brand & product photos'},
-{t:'Reels & short videos',p:'starting from €450',r:-.8,l:['3 vertical videos, 15–45s','music, captions and covers','one round of edits','ready for TikTok and Reels','delivered in 2–3 weeks'],o:'Reels & short videos'},
-{t:'Creator collabs',p:'starting from €250',r:1.6,l:['fitness, wellness, fashion, makeup and skincare brands','UGC and content packages','gifted-to-paid and affiliate','timing agreed per brief, usually 2–3 weeks'],o:'Creator collab'}
+{t:'Full day: photo + film',p:'starting from €1450',r:-.4,f:1,l:['a full day of shooting, up to 8 hours','photography + videography by both of us','your edited photos and a highlight film','a USB flash drive + private online gallery','sneak peek in about a week, full gallery in 4–6 weeks, film in 6–8 weeks'],o:'Full day: photo + film',b:'Plan my full day'},
+{t:'Portrait session',p:'starting from €250',r:-1.5,l:['1 hour, one location, both of us','25 edited photos','private online gallery','a few behind-the-scenes clips','gallery in 2–3 weeks'],o:'Portrait session',b:'Book my portrait session'},
+{t:'Brand & product photos',p:'starting from €550',r:1.2,l:['half day, up to 6 products','30 edited images','styling and props included','web and social crops','delivered in 2–3 weeks'],o:'Brand & product photos',b:'Get a brand quote'},
+{t:'Reels & short videos',p:'starting from €450',r:-.8,l:['3 vertical videos, 15–45s','music, captions and covers','one round of edits','ready for TikTok and Reels','delivered in 2–3 weeks'],o:'Reels & short videos',b:'Plan my reels'},
+{t:'Creator collabs',p:'starting from €250',r:1.6,l:['fitness, wellness, fashion, makeup and skincare brands','UGC and content packages','gifted-to-paid and affiliate','timing agreed per brief, usually 2–3 weeks'],o:'Creator collab',b:'Pitch us a collab'}
 ]
 };
 </script>
@@ -2619,7 +2647,8 @@ $('#fprev').onclick=()=>fstep(-1);$('#fnext').onclick=()=>fstep(1);
 strip.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();fstep(-1)}if(e.key==='ArrowRight'){e.preventDefault();fstep(1)}});
 
 /* rates */
-$('#cards').innerHTML=RATES.map(r=>`<article class="card${r.f?' feat':''}" style="--r:${r.r}deg">${r.f?'<span class="fbadge">our signature ♥</span>':''}<svg class="pinhead" viewBox="0 0 40 52" aria-hidden="true"><use href="#pin"/></svg><h3>${esc(r.t)}</h3><div class="price">${esc(r.p).replace(/^(starting from)\s*/i,'<small>$1</small>').replace(/€\s?([\d.,]+)/g,'<span class="amt">€$1</span>').replace(/\s(per video)$/,' <small class="pv">$1</small>')}</div><p class="allin">VAT + travel included</p><ul>${r.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn go" href="#write" data-o="${esc(r.o)}">Ask about this</a></article>`).join('');
+$('#cards').innerHTML=RATES.map(r=>`<article class="card${r.f?' feat':''}" style="--r:${r.r}deg">${r.f?'<span class="fbadge">our signature ♥</span>':''}<svg class="pinhead" viewBox="0 0 40 52" aria-hidden="true"><use href="#pin"/></svg><h3>${esc(r.t)}</h3><div class="price">${esc(r.p).replace(/^(starting from)\s*/i,'<small>$1</small>').replace(/€\s?([\d.,]+)/g,'<span class="amt">€$1</span>').replace(/\s(per video)$/,' <small class="pv">$1</small>')}</div><p class="allin">VAT + travel included</p><ul>${r.l.map((x,i)=>`<li${i>2?' class="x"':''}>${esc(x)}</li>`).join('')}${r.l.length>3?'<li class="tog"><button type="button" class="seeall" aria-expanded="false">See everything included</button></li>':''}</ul><a class="btn ${r.f?'go cta':'lite'}" href="#write" data-o="${esc(r.o)}">${esc(r.b||'Ask about this')} →</a>${r.f?'<p class="excl"><b>✦ Limited dates</b> We only take a few full days each month, so every one gets our full attention. Popular dates go first, so book early to secure yours.</p>':''}</article>`).join('');
+$('#cards').addEventListener('click',e=>{const b=e.target.closest('.seeall');if(!b)return;e.preventDefault();const c=b.closest('.card'),o=c.classList.toggle('open');b.setAttribute('aria-expanded',String(o));b.textContent=o?'Show less':'See everything included'});
 $('#cards').addEventListener('click',e=>{const a=e.target.closest('[data-o]');if(a)$('#f-type').value=a.dataset.o});
 
 /* contact */
