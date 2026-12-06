@@ -1808,6 +1808,46 @@ html.art-b .win:not(.journal) .tb .nm{position:relative;padding-left:4px;text-sh
 #scope .eye.gl .rv video{opacity:0}
 #scope .eye.gl .rv .bar{bottom:auto;top:var(--bt,80%);left:40%;right:40%}
 @media(max-width:600px){#scope .eye,.eye#eye{height:min(66vw,400px);aspect-ratio:auto}}
+#fxsw{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px;width:max-content;max-width:94vw;margin:14px auto 0;padding:6px 8px;border-radius:14px;background:rgb(20 24 32/.82);backdrop-filter:blur(8px);font:600 13px "Pixelify Sans",monospace;color:#cfd8e3;box-shadow:0 6px 20px rgb(0 0 0/.35)}
+#fxsw b{padding:0 6px;color:#f1d68a}
+#fxsw button{border:0;border-radius:999px;padding:6px 11px;background:transparent;color:#cfd8e3;cursor:var(--hand),pointer;font:inherit}
+#fxsw button[aria-pressed="true"]{background:#fff;color:#1d1830}
+#fxsw button[data-all]{border:1px dashed #cfd8e3}
+/* ===== section titles: raised, embossed letters that rise as they type (cut-out kept as option .cut-b) ===== */
+html.emb [data-tw]{filter:url(#embf)}
+html.emb [data-tw] .tw-ch{display:inline-block}
+html.emb [data-tw]{color:#5a4350}
+html.emb .wb [data-tw]{color:#2f5fb8}
+html.emb .scope h2[data-tw],html.emb .endh[data-tw],html.emb .mhead h2[data-tw]{text-shadow:none;color:#fffaf0;filter:url(#embf2) drop-shadow(0 0 .7px rgb(14 40 60/.9)) drop-shadow(0 0 .7px rgb(14 40 60/.9))}
+html.emb [data-tw] .tw-ch.on{animation:twrise .3s cubic-bezier(.3,.7,.3,1.25) both}
+@keyframes twrise{0%{transform:translateY(.07em) scale(.9);opacity:0}50%{opacity:1}100%{transform:none;opacity:1}}
+/* option: cut through to the painting */
+html.cut-b [data-tw]{filter:url(#cutf)}
+html.cut-b [data-tw] .tw-ch{display:inline-block;--floor:#5a4636;color:transparent;background:linear-gradient(rgb(30 16 40/.18),rgb(30 16 40/.18)),url(monet-wide.webp) center 70%/cover fixed;-webkit-background-clip:text;background-clip:text}
+html.cut-b [data-tw] .tw-ch.cur::after{background:var(--floor)}
+html.cut-b .scope h2[data-tw],html.cut-b .endh[data-tw],html.cut-b .mhead h2[data-tw]{text-shadow:none;filter:url(#cutf2) drop-shadow(0 0 .8px rgb(14 40 60)) drop-shadow(0 0 .8px rgb(14 40 60)) drop-shadow(0 2px 0 rgb(14 40 60/.8)) drop-shadow(0 6px 12px rgb(40 15 30/.4))}
+html.cut-b .scope [data-tw] .tw-ch,html.cut-b .endh[data-tw] .tw-ch,html.cut-b .mhead [data-tw] .tw-ch{--floor:#fffaf0;background:linear-gradient(var(--floor),var(--floor));-webkit-background-clip:text;background-clip:text}
+html.cut-b [data-tw] .tw-ch.on{animation:twpunch .26s cubic-bezier(.3,.7,.3,1) both}
+@keyframes twpunch{0%{transform:translateY(-.06em) scale(1.18);opacity:0}45%{opacity:1}100%{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){[data-tw] .tw-ch.on{animation:none!important}}
+#cutsw{position:fixed;left:14px;bottom:86px;z-index:9999;display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:12px;background:rgb(20 24 32/.82);backdrop-filter:blur(8px);font:600 12px "Pixelify Sans",monospace;color:#f1d68a;box-shadow:0 6px 20px rgb(0 0 0/.35)}
+#cutsw b{padding:2px 6px}
+#cutsw button{border:0;border-radius:999px;padding:6px 11px;background:transparent;color:#cfd8e3;cursor:var(--hand),pointer;font:inherit;text-align:left}
+#cutsw button[aria-pressed="true"]{background:#fff;color:#1d1830}
+/* ===== Write to us: the letter folds into a paper plane and flies off ===== */
+.thanks{position:relative;max-width:560px;margin:10px auto 0;padding:34px 34px 26px 64px;border-radius:3px;color:#2a2219;font-size:17px;line-height:1.6;
+ background:linear-gradient(90deg,transparent 46px,#e48a8a 46px 47.5px,transparent 47.5px),repeating-linear-gradient(transparent 0 26px,#a9c1ea 26px 27px),#fbfaf5;background-position:0 0,0 14px,0 0;
+ box-shadow:0 1px 0 rgb(0 0 0/.12),0 18px 30px -14px rgb(30 15 40/.55);transform:rotate(-.6deg);animation:thin .7s cubic-bezier(.2,.8,.2,1) both}
+.thanks::before{content:"";position:absolute;left:18px;top:26px;bottom:26px;width:12px;background:radial-gradient(circle,#3a2a3a 0 5px,transparent 5.5px) 0 0/12px 33.3% repeat-y;opacity:.75}
+.thanks p{margin:0 0 6px}.thanks .th-b{font-weight:700}
+.th-plane{position:absolute;right:18px;top:-22px;width:56px;transform:rotate(-8deg)}
+.th-again{margin-top:12px}
+@keyframes thin{from{opacity:0;transform:translateY(14px) rotate(-.6deg)}to{opacity:1;transform:rotate(-.6deg)}}
+.planefx{position:fixed;z-index:9000;pointer-events:none;left:0;top:0}
+.planefx .sheet{position:absolute;inset:0;border-radius:2px;background:linear-gradient(90deg,transparent 9%,#e48a8a 9% 9.3%,transparent 9.3%),repeating-linear-gradient(transparent 0 7%,#a9c1ea 7% 7.4%),#fbfaf5;box-shadow:0 10px 24px -8px rgb(30 15 40/.5)}
+.planefx .sheet::before{content:"";position:absolute;left:3%;top:8%;bottom:8%;width:3%;background:radial-gradient(circle,#3a2a3a 0 30%,transparent 33%) 50% 0/100% 33.3% repeat-y;opacity:.6}
+.planefx svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;overflow:visible;filter:drop-shadow(0 14px 14px rgb(30 15 40/.35))}
+@media(prefers-reduced-motion:reduce){.thanks{animation:none}}
 /* ===== Featured work: vintage keyboard transport bar ===== */
 .scopectl .hearts[hidden]{display:none!important}
 /* the case: grainy beige plastic with a dark recessed well the keys sit in */
@@ -1866,7 +1906,7 @@ html.art-b .tport .tvol,.tport .tvol{background:transparent;border:0;border-radi
 
 </head>
 <body>
-<div id="mfront" aria-hidden="true"><div><i class="flo"></i><span><i class="wil"></i></span></div></div><svg id="artfx" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="wob2" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="3" seed="2"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="wash2" x="-5%" y="-30%" width="110%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".008 .06" numOctaves="3" seed="5"/><feDisplacementMap in="SourceGraphic" scale="22" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="1.2"/></filter><filter id="wash" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012 .05" numOctaves="3" seed="8"/><feDisplacementMap in="SourceGraphic" scale="16" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".6"/></filter></svg>
+<div id="mfront" aria-hidden="true"><div><i class="flo"></i><span><i class="wil"></i></span></div></div><svg id="artfx" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="embf" x="-4%" y="-12%" width="110%" height="135%" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer><feOffset in="inv" dx="1.1" dy="1.5" result="h0"/><feGaussianBlur in="h0" stdDeviation=".45" result="h1"/><feFlood flood-color="#fffaf0" flood-opacity=".85"/><feComposite in2="h1" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="hi"/><feOffset in="inv" dx="-1" dy="-1.4" result="s0"/><feGaussianBlur in="s0" stdDeviation=".7" result="s1"/><feFlood flood-color="#120806" flood-opacity=".55"/><feComposite in2="s1" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="lo"/><feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="d0"/><feOffset in="d0" dx="1.3" dy="2.1" result="d1"/><feFlood flood-color="#2a1608" flood-opacity=".3"/><feComposite in2="d1" operator="in" result="drop"/><feOffset in="SourceAlpha" dx=".6" dy="1" result="c0"/><feFlood flood-color="#2a1608" flood-opacity=".35"/><feComposite in2="c0" operator="in" result="contact"/><feMerge><feMergeNode in="drop"/><feMergeNode in="contact"/><feMergeNode in="SourceGraphic"/><feMergeNode in="lo"/><feMergeNode in="hi"/></feMerge></filter><filter id="embf2" x="-4%" y="-12%" width="110%" height="135%" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer><feOffset in="inv" dx="1.1" dy="1.5" result="h0"/><feGaussianBlur in="h0" stdDeviation=".55" result="h1"/><feFlood flood-color="#ffffff" flood-opacity=".9"/><feComposite in2="h1" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="hi"/><feOffset in="inv" dx="-1" dy="-1.4" result="s0"/><feGaussianBlur in="s0" stdDeviation=".7" result="s1"/><feFlood flood-color="#3a2a40" flood-opacity=".42"/><feComposite in2="s1" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="lo"/><feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="d0"/><feOffset in="d0" dx="1.6" dy="2.6" result="d1"/><feFlood flood-color="#0e2233" flood-opacity=".55"/><feComposite in2="d1" operator="in" result="drop"/><feOffset in="SourceAlpha" dx=".6" dy="1" result="c0"/><feFlood flood-color="#2a1608" flood-opacity=".35"/><feComposite in2="c0" operator="in" result="contact"/><feMerge><feMergeNode in="drop"/><feMergeNode in="contact"/><feMergeNode in="SourceGraphic"/><feMergeNode in="lo"/><feMergeNode in="hi"/></feMerge></filter><filter id="cutf" x="-4%" y="-12%" width="108%" height="130%" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer><feOffset in="inv" dx="1" dy="1.6" result="io"/><feGaussianBlur in="io" stdDeviation=".7" result="ib"/><feFlood flood-color="#140904" flood-opacity=".78"/><feComposite in2="ib" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="shade"/><feOffset in="inv" dx="-.6" dy="-.8" result="io2"/><feGaussianBlur in="io2" stdDeviation=".3" result="ib2"/><feFlood flood-color="#fffaf0" flood-opacity=".35"/><feComposite in2="ib2" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="lit"/><feOffset in="SourceAlpha" dy="1.2" result="sa1"/><feComposite in="sa1" in2="SourceAlpha" operator="out" result="lipm"/><feFlood flood-color="#fffaf0" flood-opacity=".7"/><feComposite in2="lipm" operator="in" result="lip"/><feMerge><feMergeNode in="lip"/><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/><feMergeNode in="lit"/></feMerge></filter><filter id="cutf2" x="-4%" y="-12%" width="108%" height="130%" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer><feOffset in="inv" dx="1" dy="1.6" result="io"/><feGaussianBlur in="io" stdDeviation=".7" result="ib"/><feFlood flood-color="#0e2233" flood-opacity=".62"/><feComposite in2="ib" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="shade"/><feOffset in="inv" dx="-.6" dy="-.8" result="io2"/><feGaussianBlur in="io2" stdDeviation=".3" result="ib2"/><feFlood flood-color="#fffaf0" flood-opacity=".35"/><feComposite in2="ib2" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="lit"/><feOffset in="SourceAlpha" dy="1.2" result="sa1"/><feComposite in="sa1" in2="SourceAlpha" operator="out" result="lipm"/><feFlood flood-color="#fffaf0" flood-opacity=".7"/><feComposite in2="lipm" operator="in" result="lip"/><feMerge><feMergeNode in="lip"/><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/><feMergeNode in="lit"/></feMerge></filter><filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="wob2" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="3" seed="2"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="wash2" x="-5%" y="-30%" width="110%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".008 .06" numOctaves="3" seed="5"/><feDisplacementMap in="SourceGraphic" scale="22" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="1.2"/></filter><filter id="wash" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012 .05" numOctaves="3" seed="8"/><feDisplacementMap in="SourceGraphic" scale="16" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".6"/></filter></svg>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="pgBody" x1="0" x2="1"><stop offset="0" stop-color="#6e0c06"/><stop offset=".3" stop-color="#d9361f"/><stop offset=".5" stop-color="#ff7d63"/><stop offset=".68" stop-color="#d23320"/><stop offset="1" stop-color="#5e0a05"/></linearGradient>
@@ -2595,6 +2635,7 @@ html.art-b .tport .tvol,.tport .tvol{background:transparent;border:0;border-radi
 </form>
 </div>
 </div>
+<div class="thanks" id="thanks" hidden role="status" tabindex="-1"><span class="th-plane" aria-hidden="true"><svg viewBox="0 0 64 48"><path d="M62 3L2 25l17 5 3 15 9-10 14 9z" fill="#fbfaf5" stroke="#2a2219" stroke-width="2.4" stroke-linejoin="round"/><path d="M19 30L62 3 31 35" fill="none" stroke="#2a2219" stroke-width="2" stroke-linejoin="round"/></svg></span><p class="th-a">Thank you for reaching out and sharing a little about what you have in mind. We look forward to getting to know you.</p><p class="th-b th-ok">You'll hear from us within 48 hours.</p><p class="th-b th-mail" hidden>Once you press send in your email, you'll hear from us within 48 hours.</p><button type="button" class="btn th-again" id="thagain"><span class="th-ok">Write another letter</span><span class="th-mail" hidden>Back to my letter</span></button></div>
 </section>
 
 
@@ -2607,7 +2648,7 @@ html.art-b .tport .tvol,.tport .tvol{background:transparent;border:0;border-radi
 <span class="dbub" id="dbub" aria-hidden="true">click me! <b>♥</b></span>
 </div>
 <h2 class="endh" data-tw>Let's make something worth remembering.</h2>
-<p class="ends">Got a shoot in mind? Let's talk.</p>
+<p class="ends">Something on your mind? We'd love to hear about it.</p>
 <div class="btns endb"><a class="btn go" href="#write">Write to us</a><button class="btn" id="reroll" type="button">Roll again ⚄</button></div>
 <p class="legal">© <span id="yr">2026</span> Connect Two Hearts · <a href="privacy.html">Privacy policy</a></p>
 </footer>
@@ -3140,7 +3181,7 @@ const fd=new FormData(form),btn=$('#send');btn.disabled=true;$('#sendt').textCon
 try{if(S.formService==='formspree'&&S.formspreeEndpoint){const r=await fetch(S.formspreeEndpoint,{method:'POST',body:fd,headers:{Accept:'application/json'}});ok=r.ok}
 else if(S.formService==='netlify'&&/^https?:$/.test(location.protocol)){const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()});ok=r.ok}}catch(_){ok=false}
 btn.disabled=false;$('#sendt').textContent='Seal & send';
-if(ok){$('#sent').hidden=false;$('#env').classList.add('open');form.reset();try{localStorage.removeItem('cd-draft')}catch(_){}$('#sent').scrollIntoView({block:'nearest',behavior:'smooth'})}
+if(ok){$('#env').classList.add('open');form.reset();try{localStorage.removeItem('cd-draft')}catch(_){}if(window.__planeFly)window.__planeFly('ok');else{$('#sent').hidden=false;$('#sent').scrollIntoView({block:'nearest',behavior:'smooth'})}}
 else letterFallback()});
 $('#copy').addEventListener('click',async()=>{const b=$('#copy');try{await navigator.clipboard.writeText($('#letter').textContent);b.textContent='Copied'}catch(_){const r=document.createRange();r.selectNodeContents($('#letter'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy'}});
 
@@ -3341,8 +3382,7 @@ ${[45,135,225,315].map(a=>{const r=a*Math.PI/180;return garnet((FX+Math.cos(r)*2
 <ellipse cx="${FX}" cy="${FY}" rx="20" ry="23" fill="url(#gR)" stroke="#6b4610" stroke-width="1"/>
 <ellipse cx="${FX}" cy="${FY}" rx="20" ry="23" fill="none" stroke="#fff0b0" stroke-width="1.4" stroke-dasharray="1.4 2" opacity=".85"/>
 ${[40,140,220,320].map(a=>`<ellipse cx="${FX}" cy="${FY-19}" rx="2.6" ry="3.9" fill="url(#bead)" stroke="#6b4610" stroke-width=".6" transform="rotate(${a} ${FX} ${FY})"/>`).join('')}
-<ellipse cx="${FX}" cy="${FY}" rx="15" ry="18" fill="url(#gem)"/>
-<path d="M${FX-8} ${FY-8}q4-6 11-5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".85"/><circle cx="${FX+6}" cy="${FY+8}" r="1.8" fill="#ffd0d8" opacity=".7"/>
+<ellipse cx="${FX}" cy="${FY}" rx="15" ry="18" fill="url(#gF)" stroke="#6b4610" stroke-width=".8"/><ellipse cx="${FX}" cy="${FY}" rx="13" ry="16" fill="none" stroke="#fff1b8" stroke-width=".8" opacity=".6"/><g transform="translate(${FX} ${FY})"><circle cy="-4.6" r="5.4" fill="#fff1b8" opacity=".7" transform="translate(.7 .9)"/><path d="M-3-2.2L-4.8 11.4H4.8L3-2.2Z" fill="#fff1b8" opacity=".7" transform="translate(.7 .9)"/><circle cy="-4.6" r="5.4" fill="#1a0b03"/><path d="M-3-2.2L-4.8 11.4H4.8L3-2.2Z" fill="#1a0b03"/><path d="M-4.3-7.6A5.4 5.4 0 0 1 3-9.4" fill="none" stroke="#000" stroke-width="1.4" opacity=".55"/></g>
 <path d="${H(1)}" fill="url(#gHi)"/>
 <g clip-path="url(#hcF)"><rect class="sweep" x="-40" y="-40" width="70" height="380" fill="url(#sw)" transform="rotate(18 150 135)"/></g>
 </svg>`;
@@ -3742,7 +3782,7 @@ let gl=null;try{gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:false,an
 if(!gl){fail();return}
 const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 const FS=`precision highp float;
-uniform sampler2D tex;uniform vec2 res,tsz,C,mp,ey;uniform float R,DX,K,focus,slide,hov,dpr;
+uniform sampler2D tex,bgt;uniform vec2 res,tsz,C,mp,ey,vp,cof,bsz;uniform float R,DX,K,focus,slide,hov,dpr,tm,bgz,bpy,f5;uniform vec4 fx;
 float sdc(vec2 p){float d1=length(p-(C-vec2(DX,0.)))-R,d2=length(p-(C+vec2(DX,0.)))-R;float h=clamp(.5+.5*(d2-d1)/K,0.,1.);return mix(d2,d1,h)-K*h*(1.-h);}
 vec2 cover(vec2 p){vec2 box=vec2(2.*(DX+R),2.*R)*1.1;vec2 sc=tsz*max(box.x/tsz.x,box.y/tsz.y);return clamp((p-C)/sc+.5,.002,.998);}
 vec3 smp(vec2 p){return texture2D(tex,cover(p)).rgb;}
@@ -3751,10 +3791,12 @@ float dust(vec2 p,vec2 c,float r){float o=0.;for(int i=0;i<5;i++){float f=float(
   float disc=1.-smoothstep(rd-1.5*dpr,rd,l);float ring=disc*smoothstep(rd-5.*dpr,rd-1.5*dpr,l);o+=disc*.01+ring*.016;}return o;}
 vec2 env(vec3 r){ /* studio around the glass: soft sky above, darker floor, one big window (upper left) + a small warm lamp */
   float sky=smoothstep(-.2,.7,-r.y);
-  vec2 w=r.xy,wc=vec2(-.46,-.60),q=abs(w-wc)-vec2(.13,.08);float box=length(max(q,0.))+min(max(q.x,q.y),0.)-.035;
-  float win=(1.-smoothstep(-.01,.012,box))*(.55+.45*smoothstep(.1,-.1,w.y-wc.y));float bars=abs(w.x-wc.x-.02);win*=.45+.55*smoothstep(.004,.012,bars);
-  vec2 l2=w-vec2(.50,-.52);win+=.35*exp(-dot(l2,l2)/.006);
+  vec2 w=r.xy,a=w-vec2(-.50,-.62);a=vec2(a.x*.78+a.y*.62,-a.x*.62+a.y*.78)/vec2(.36,.11);   /* soft sky sheen: a curved oval, no hard edges */
+  float win=pow(smoothstep(1.,0.,length(a)),2.2)*.7;
+  vec2 l2=w-vec2(.52,-.50);win+=.16*exp(-dot(l2,l2)/.008);
   return vec2(sky,win);}
+vec3 coat(float t){t=fract(t);return t<.5?mix(vec3(.86,.42,1.),vec3(.42,1.,.66),smoothstep(.05,.45,t)):mix(vec3(.42,1.,.66),vec3(1.,.74,.36),smoothstep(.55,.95,t));}
+vec3 bgs(vec2 p){vec2 v=cof+p/dpr;vec2 o=vp*vec2(.5,.6);v=o+(v-o)/bgz;float sc=max(vp.x/bsz.x,vp.y/bsz.y);vec2 D=bsz*sc;vec2 off=vec2((vp.x-D.x)*.5,(vp.y-D.y)*bpy);return texture2D(bgt,clamp((v-off)/D,.001,.999)).rgb;}
 vec3 rdir(vec2 p,vec2 c){vec2 w=(p-c)/R;float r2=min(dot(w,w),.98);vec3 N=normalize(vec3(w*.85,sqrt(1.-r2*.72)));return reflect(-normalize(vec3(ey*.16,1.)),N);}
 float glint(vec2 p,vec2 c){vec2 h=p-c;h=vec2(h.x*.82+h.y*.57,-h.x*.57+h.y*.82)/vec2(R*.26,R*.05);return exp(-dot(h,h)*1.7);}
 void main(){
@@ -3786,21 +3828,32 @@ void main(){
   col=mix(col,vec3(.95,.96,1.),.13*pow(rz,5.)*(.35+.65*lit));   // fresnel sheen at the edge
   col*=1.-dust(p,cA,R)-.8*dust(p+vec2(R*.37,R*.21),cB,R);
   float lu=dot(col,vec3(.3,.59,.11));col+=.04*smp(C-(p-C)*.55)*smoothstep(.55,.95,lu); // faint ghost
-    /* ---- gloss: clearer picture, mirror-like reflections, fresnel rim, light glowing through ---- */
+    if(fx.w>0.){vec3 hb=bl(q,10.*dpr);float br=smoothstep(.68,.97,dot(hb,vec3(.3,.59,.11)));col+=(vec3(1.,.34,.18)*.15+vec3(1.,.9,.8)*.03)*br*fx.w;} /* film halation */
+  if(fx.y>0.){float BW=R*.075;float ub=clamp(-d/BW,0.,1.);float bd=smoothstep(-BW-1.5*e,-BW+1.5*e,d)*fx.y;
+    vec2 bo=n*R*.14*pow(1.-ub,1.6);vec2 cb=n*(1.+3.*(1.-ub))*dpr;
+    vec3 pg=vec3(bgs(p+bo+cb).r,bgs(p+bo).g,bgs(p+bo-cb).b)*1.04;pg=mix(pg,vec3(dot(pg,vec3(.3,.59,.11))),.1);
+    col=mix(col,pg,bd);col+=vec3(1.)*.10*exp(-pow((-d-BW)/(1.2*e),2.))*fx.y;}   /* the page seen bent through the clear glass edge */
+  if(fx.z>0.){float tz=pow(rz,2.2)*.75*fx.z;col=mix(col,col*vec3(.82,1.,.95)+vec3(0.,.035,.03),tz);}  /* teal glass edge */
+  /* ---- gloss: clearer picture, mirror-like reflections, fresnel rim, light glowing through ---- */
   float lu2=dot(col,vec3(.3,.59,.11));col=mix(vec3(lu2),col,1.14);col=(col-.5)*1.07+.5;
   vec3 rA=rdir(p,cA),rB=rdir(p,cB);vec2 eA=env(rA),eB=env(rB);
   float mA=1.-smoothstep(.8,1.,length(p-cA)/R),mB=1.-smoothstep(.8,1.,length(p-cB)/R);
   vec2 en=vec2(mix(eA.x,eB.x,s),max(eA.y*mA,eB.y*mB));
   float rzE=pow(rz,1.4),Nz=sqrt(max(0.,1.-rzE*rzE*.92)),fr=.03+.97*pow(1.-Nz,5.);
-  vec3 skyC=mix(vec3(.16,.13,.18),vec3(.90,.93,1.),en.x);
+  vec3 cz=coat(Nz*2.1+p.y/R*.12+.15);vec3 skyC=mix(vec3(.16,.13,.18),vec3(.90,.93,1.),en.x);skyC=mix(skyC,skyC*cz*1.2,.75*fx.x);
   col=mix(col,skyC,fr*.4);                                   // edges mirror the room
-  col+=vec3(1.,.995,.98)*en.y*.62;                   // crisp window reflection
+  vec3 wcol=mix(vec3(1.,.995,.98),mix(vec3(1.),coat(en.y*.6+p.x/R*.08+.3),.8),fx.x);col+=wcol*en.y*.42;col+=cz*fr*.18*fx.x;                   // crisp window reflection
   vec3 Lp=normalize(vec3(-.50,-.64,.58));float hs=max(dot(rA,Lp),0.)*mA,hs2=max(dot(rB,Lp),0.)*mB;
-  col+=vec3(1.)*(pow(hs,900.)*1.8+pow(hs,60.)*.14+pow(hs2,900.)*1.4+pow(hs2,60.)*.1);           // hot specular + bloom
+  col+=vec3(1.)*(pow(hs,2600.)*.9+pow(hs2,2600.)*.7)+mix(vec3(1.),coat(.08),.6*fx.x)*(pow(hs,90.)*.07+pow(hs2,90.)*.05);           // hot specular + bloom
   col+=vec3(1.,.92,.78)*.30*pow(rz,2.4)*smoothstep(0.,.8,dot(n,-L)); // light glowing through the far rim
   col+=.55*pow(lit,14.)*exp(-pow((-d-R*.012)/(R*.009),2.));  // specular line along the lit rim
   vec2 h3=(p-(mp+vec2(-.2,-.25)*R*.46))/(R*.05);col+=.18*hov*lw*exp(-dot(h3,h3));
-  float edge=smoothstep(-2.6*e,-.6*e,d)*(1.-smoothstep(-.4*e,.9*e,d));col=mix(col,vec3(.98,.99,1.),edge*(.35+.6*lit));
+  if(f5>0.){vec2 rp=p-C;float u=(rp.x*.87+rp.y*.5)/(R*3.8)+.5;float ps=fract(tm/9.)*2.2-.6;
+    float sw=exp(-pow((u-ps)/.02,2.))*.2+exp(-pow((u-ps+.045)/.008,2.))*.1;col+=vec3(1.,.98,.95)*sw*f5*(.4+.6*rz);   /* glint sweep */
+    vec2 ax=C-mp;for(int i=0;i<4;i++){float k=i==0?.35:i==1?.72:i==2?1.12:1.5;float rg=R*(i==0?.05:i==1?.10:i==2?.035:.07);vec2 g=C+ax*k;float l=length(p-g);
+      float disc=(1.-smoothstep(rg*.7,rg,l))*.6+exp(-pow((l-rg*.9)/(rg*.12),2.))*.5;vec3 gc=i==0?vec3(.5,1.,.75):i==1?vec3(.95,.55,1.):i==2?vec3(1.,.8,.45):vec3(.5,.8,1.);
+      col+=gc*disc*.11*hov*f5;}}                                  /* faint flare, the cursor is the light */
+  float edge=smoothstep(-2.6*e,-.6*e,d)*(1.-smoothstep(-.4*e,.9*e,d));col=mix(col,mix(vec3(.98,.99,1.),vec3(.75,1.,.95),.5*fx.z),edge*(.35+.6*lit));
   float ai=1.-smoothstep(-.8*e,.8*e,d);
   gl_FragColor=vec4(mix(outC,clamp(col,0.,1.),ai),mix(outA,1.,ai));
 }`;
@@ -3809,7 +3862,14 @@ let pr;try{pr=gl.createProgram();gl.attachShader(pr,mk(gl.VERTEX_SHADER,VS));gl.
 gl.useProgram(pr);
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
 const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
-const U={};['res','tsz','C','mp','ey','R','DX','K','focus','slide','hov','dpr'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+const U={};['res','tsz','C','mp','ey','R','DX','K','focus','slide','hov','dpr','vp','cof','bsz','tm','bgz','bpy','f5','fx','tex','bgt'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+gl.uniform1i(U.tex,0);gl.uniform1i(U.bgt,1);
+/* the Monet behind the glass, so the clear glass edge can show the page bent through it */
+const BG={w:16,h:9};{const t2=gl.createTexture();gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,t2);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([143,138,196,255]));
+  const portrait=matchMedia('(orientation:portrait)').matches,xl=matchMedia('(min-width:1600px),(min-resolution:1.5dppx) and (min-width:900px)').matches;BG.py=portrait?1:.7;
+  const im=new Image();im.onload=()=>{gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,t2);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);BG.w=im.naturalWidth;BG.h=im.naturalHeight;gl.activeTexture(gl.TEXTURE0);dirty=true};im.src=portrait?'monet-tall.webp':xl?'monet-xl.webp':'monet-wide.webp';gl.activeTexture(gl.TEXTURE0)}
+const FXD=[0,0,0,0,0];const fxv=()=>window.__lensfx||FXD;
 gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
 [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));
 gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
@@ -3850,11 +3910,72 @@ const frame=now=>{raf=0;if(dead||!vis)return;const dt=lt?Math.min(4,(now-lt)/16.
   const{R,DX,cx,cy}=Gm;
   gl.uniform2f(U.res,cv.width,cv.height);gl.uniform2f(U.tsz,tw,th);gl.uniform2f(U.C,cx*dq,cy*dq);gl.uniform2f(U.mp,mx*dq,my*dq);gl.uniform2f(U.ey,ex,ey);
   gl.uniform1f(U.R,R*dq);gl.uniform1f(U.DX,DX*dq);gl.uniform1f(U.K,R*.2*dq);gl.uniform1f(U.focus,fz);gl.uniform1f(U.slide,rm?0:slide);gl.uniform1f(U.hov,hv);gl.uniform1f(U.dpr,dq);
+  {const F=fxv(),r=cv.getBoundingClientRect(),z=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bgz'))||1;
+   gl.uniform4f(U.fx,F[0],F[1],F[2],F[3]);gl.uniform1f(U.f5,rm?0:F[4]);gl.uniform2f(U.vp,innerWidth,innerHeight);gl.uniform2f(U.cof,r.left,r.top);gl.uniform2f(U.bsz,BG.w,BG.h);gl.uniform1f(U.bgz,z);gl.uniform1f(U.bpy,BG.py);gl.uniform1f(U.tm,now/1000)}
   gl.drawArrays(gl.TRIANGLE_STRIP,0,4);dirty=false;
   if(nf<90){nf++;if(dt>2.4)slow++;if(nf===90&&slow>45&&dq>1){dq=1;size()}}
   if(!rm||up||dirty||(vid&&!vid.paused))raf=requestAnimationFrame(frame);else setTimeout(()=>{if(vis&&!raf)raf=requestAnimationFrame(frame)},250)};
 new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){if(!fT0&&fz<1&&!rm){fFrom=0;fT0=performance.now();fDur=1300}if(!raf)raf=requestAnimationFrame(frame)}}).observe(eye);
 size();
+})();
+</script>
+<script>
+/* Write to us: the letter window folds into a lined-paper plane and flies off into the screen */
+(()=>{const sec=document.getElementById('write'),th=document.getElementById('thanks');if(!sec||!th)return;
+const win=sec.querySelector('.wrap.win');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SVG=`<svg viewBox="0 0 800 700" aria-hidden="true"><defs>
+<pattern id="pl1" width="800" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(-27 400 350)"><rect y="27" width="800" height="2.2" fill="#8fb0e3"/></pattern>
+<pattern id="pl2" width="800" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(58 400 350)"><rect y="27" width="800" height="2.2" fill="#8fb0e3"/></pattern>
+<linearGradient id="pgL" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e8e4d8"/></linearGradient>
+<linearGradient id="pgR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f3ec"/><stop offset="1" stop-color="#d9d3c5"/></linearGradient>
+<linearGradient id="pgK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdc7b8"/><stop offset="1" stop-color="#aca591"/></linearGradient>
+<linearGradient id="pgF" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffefb"/><stop offset="1" stop-color="#ece8de"/></linearGradient>
+<clipPath id="pcL"><polygon points="735,175 75,470 345,525"/></clipPath><clipPath id="pcR"><polygon points="735,175 470,500 625,635"/></clipPath><clipPath id="pcF"><polygon points="735,175 470,500 390,560 345,525"/></clipPath>
+<filter id="pfs" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="-3" dy="6" stdDeviation="5" flood-color="#3a2a1a" flood-opacity=".28"/></filter></defs>
+<g stroke="rgb(70 60 45/.28)" stroke-width="2" stroke-linejoin="round">
+<polygon points="735,175 470,500 625,635" fill="url(#pgR)"/><polygon points="735,175 470,500 625,635" fill="url(#pl2)" stroke="none" opacity=".9"/>
+<polygon points="345,525 390,670 470,500" fill="url(#pgK)"/>
+<polygon points="735,175 75,470 345,525" fill="url(#pgL)"/><polygon points="735,175 75,470 345,525" fill="url(#pl1)" stroke="none"/>
+</g>
+<g clip-path="url(#pcL)"><line x1="120" y1="430" x2="520" y2="610" stroke="#e48a8a" stroke-width="2.4"/><g font-family="Caveat,cursive" font-size="44" fill="#3c3752" opacity=".5" transform="rotate(-27 400 350)"><text x="250" y="420">dear Two Hearts,</text><text x="300" y="449">a shoot in Sintra</text></g></g>
+<g clip-path="url(#pcR)"><line x1="560" y1="420" x2="700" y2="640" stroke="#e48a8a" stroke-width="2.4"/></g>
+<circle cx="232" cy="482" r="14" fill="#2a1d2e"/><circle cx="572" cy="560" r="12" fill="#2a1d2e"/>
+<g filter="url(#pfs)"><polygon points="735,175 470,500 390,560 345,525" fill="url(#pgF)" stroke="rgb(70 60 45/.3)" stroke-width="2" stroke-linejoin="round"/></g>
+<g clip-path="url(#pcF)"><polygon points="735,175 470,500 390,560 345,525" fill="url(#pl1)"/><g font-family="Caveat,cursive" font-size="40" fill="#3c3752" opacity=".45" transform="rotate(-48 560 380)"><text x="420" y="395">we'd love to</text></g></g>
+<path d="M735 175L470 500" stroke="rgb(255 255 255/.9)" stroke-width="2"/></svg>`;
+const RECT='polygon(100% 0,100% 100%,60% 100%,40% 100%,0 100%,0 0)',PLANE='polygon(91.9% 25%,78.1% 90.7%,48.8% 95.7%,43.1% 75%,9.4% 67.1%,50.6% 46%)';
+let busy=false,mode='ok';
+const show=m=>{th.querySelectorAll('.th-ok').forEach(e=>e.hidden=m!=='ok');th.querySelectorAll('.th-mail').forEach(e=>e.hidden=m==='ok');
+  win.style.display='none';th.hidden=false;th.style.animation='none';void th.offsetWidth;th.style.animation='';th.focus({preventScroll:true});
+  const r=th.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)th.scrollIntoView({block:'center',behavior:rm?'auto':'smooth'})};
+window.__planeFly=(m='ok')=>{if(busy)return;busy=true;mode=m;
+  if(rm||!win.animate){show(m);busy=false;return}
+  const r=win.getBoundingClientRect(),W=innerWidth,H=innerHeight;const pw=Math.min(320,W*.66),ph=pw*.875;
+  const vx=Math.max(r.left,0),vy=Math.max(r.top,0),vw=Math.max(40,Math.min(r.right,W)-vx),vh=Math.max(40,Math.min(r.bottom,H)-vy);
+  const px=Math.min(Math.max(vx+vw/2-pw/2,10),W-pw-10),py=Math.min(Math.max(vy+vh/2-ph/2,70),H-ph-10);
+  const o=document.createElement('div');o.className='planefx';o.style.width=pw+'px';o.style.height=ph+'px';o.style.transform=`translate(${px}px,${py}px)`;o.innerHTML='<div class="sheet"></div>'+SVG;document.body.append(o);
+  const sh=o.firstChild,sv=o.querySelector('svg');sh.style.transformOrigin='0 0';
+  // 1 · the window lifts off as a sheet of lined paper
+  win.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.98)'}],{duration:360,easing:'ease-in-out',fill:'forwards'});
+  const big=`translate(${vx-px}px,${vy-py}px) scale(${vw/pw},${vh/ph})`;
+  // 2 · it shrinks to letter size and folds into a plane
+  sh.animate([{transform:big,opacity:0,clipPath:RECT},{offset:.14,transform:big,opacity:1,clipPath:RECT},{offset:.3,transform:big,opacity:1,clipPath:RECT},{offset:.66,transform:'none',opacity:1,clipPath:RECT},{transform:'none',opacity:1,clipPath:PLANE}],{duration:1150,easing:'cubic-bezier(.45,0,.25,1)',fill:'forwards'});
+  setTimeout(()=>{sh.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'});sv.animate([{opacity:0,transform:'scale(.97)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out',fill:'forwards'})},1080);
+  // 3 · a breath, then it glides up and away into the screen
+  const dx=Math.min(W*.3,W-px-pw*.5),dy=-Math.max(160,py+ph*.5-H*.08);
+  setTimeout(()=>{o.style.transformOrigin='50% 50%';
+    const f=o.animate([{transform:`translate(${px}px,${py}px)`},
+      {offset:.16,transform:`translate(${px-14}px,${py+10}px) rotate(3deg)`},
+      {offset:.55,transform:`translate(${px+dx*.42}px,${py+dy*.36}px) scale(.55) rotate(-5deg)`,opacity:1},
+      {offset:.8,transform:`translate(${px+dx*.78}px,${py+dy*.74}px) scale(.2) rotate(-10deg)`,opacity:.85},
+      {transform:`translate(${px+dx}px,${py+dy}px) scale(.05) rotate(-14deg)`,opacity:0}],{duration:1900,easing:'cubic-bezier(.55,0,.35,1)',fill:'forwards'});
+    setTimeout(()=>show(mode),1250);
+    f.onfinish=()=>{o.remove();busy=false}},1450)};
+document.getElementById('thagain').addEventListener('click',()=>{th.hidden=true;win.getAnimations().forEach(a=>a.cancel());win.style.display='';
+  const n=document.getElementById(mode==='ok'?'f-name':'mail');win.scrollIntoView({block:'start',behavior:rm?'auto':'smooth'});setTimeout(()=>n&&n.focus({preventScroll:true}),400)});
+const ml=document.getElementById('mail');ml&&ml.addEventListener('click',()=>setTimeout(()=>window.__planeFly('mail'),200));
+window.__planeDemo=()=>{const r=win.getBoundingClientRect();if(win.style.display==='none'){th.hidden=true;win.style.display='';win.getAnimations().forEach(a=>a.cancel())}
+  win.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>window.__planeFly('ok'),r.top>-50&&r.top<innerHeight*.4?100:900)};
 })();
 </script>
 <script>
